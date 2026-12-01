@@ -4,6 +4,8 @@
 - Node.js
 - Express.js
 - MariaDB (XAMPP)
+- Mysql2
+- Cors
 - VsCode
 
 ## Instruções para testar
