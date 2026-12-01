@@ -1,31 +1,55 @@
+/* Tema Wabbajack: preto, roxo, dourado e turquesa (cores da logo) */
+:root{
+    --fundo: #0b0612;
+    --superficie: #160d24;
+    --superficie-2: #1f1233;
+    --roxo: #7b2fbe;
+    --roxo-escuro: #5d009b;
+    --dourado: #f0c24b;
+    --dourado-escuro: #c99a1e;
+    --turquesa: #2fc4b2;
+    --texto: #f2ecfa;
+    --texto-suave: #a99bc2;
+    --borda: #3a2760;
+}
+
 *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
+
 body{
     font-family: arial, sans-serif;
-    background: #f5f1;
-    color: #252525;
+    background: var(--fundo);
+    color: var(--texto);
+    min-height: 100vh;
 }
+
 header{
-    background: #201c1a;
-    color: #fff;
-    padding: 30px 8%;   
-    border-bottom: 4px solid #e87932;
+    background: linear-gradient(135deg, #0b0612 0%, #2a0f4d 100%);
+    color: var(--texto);
+    padding: 60px 8%;
+    border-bottom: 4px solid var(--dourado);
+    box-shadow: 0 4px 24px #7b2fbe66;
 }
 header h1{
     margin-bottom: 8px;
-    font-weight: 700;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--dourado);
+    text-shadow: 2px 2px 0 var(--roxo-escuro);
 }
 header p{
-    color: #d6c9bb;
+    color: var(--texto-suave);
 }
+
 .container{
     max-width: 1100px;
     margin: 40px auto;
     padding: 0 20px;
 }
+
 .titulo-secao{
     display: flex;
     justify-content: space-between;
@@ -36,87 +60,125 @@ header p{
 }
 .titulo-secao h2{
     margin-bottom: 8px;
+    color: var(--dourado);
 }
 .titulo-secao p{
-    color: #70675f; 
+    color: var(--texto-suave);
 }
+
 button{
     border: none;
     border-radius: 6px;
     padding: 12px 16px;
-    background: #e87932;
+    background: linear-gradient(135deg, var(--roxo), var(--roxo-escuro));
     color: white;
     font-weight: bold;
     cursor: pointer;
+    transition: transform .15s, box-shadow .15s, background .15s;
 }
 button:hover{
-    background: #c75d1d;
+    background: linear-gradient(135deg, #9440e0, var(--roxo));
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px #7b2fbe88;
 }
-.listar-discos{
+
+.listar-jogos{
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 22px;
 }
 #mensagemVazia{
-    color: #70675f;
+    color: var(--texto-suave);
 }
-.card-disco{
-    background: white;
+
+.card-jogo{
+    background: var(--superficie);
     border-radius: 10px;
     overflow: hidden;
-    border: 1px solid #ecd8ce;
-    box-shadow: 0 4px 12px #000;
+    border: 1px solid var(--borda);
+    box-shadow: 0 4px 14px #00000099;
+    transition: transform .2s, border-color .2s, box-shadow .2s;
 }
+.card-jogo:hover{
+    transform: translateY(-4px);
+    border-color: var(--dourado);
+    box-shadow: 0 8px 24px #7b2fbe66;
+}
+
 .capa{
     height: 170px;
-    background: #292320;
-    color: #f5f1e8;
+    background: var(--superficie-2);
+    color: var(--texto-suave);
     display: flex;
     justify-content: center;
     align-items: center;
 }
-.info-disco{
+.capa img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.info-jogo{
     padding: 18px;
 }
-.info-disco h3{
-    margin-bottom:8px;
+.info-jogo h3{
+    margin-bottom: 8px;
+    color: var(--texto);
 }
-.info-disco p{
+.info-jogo p{
     margin-top: 8px;
-    color: #70675f;
+    color: var(--texto-suave);
     overflow-wrap: anywhere;
 }
 .preco{
     display: block;
-    color: #b6531d;
+    color: var(--dourado);
     font-size: 20px;
+    font-weight: bold;
     margin-top: 16px;
 }
+
 dialog{
     width: min(90%, 420px);
     margin: auto;
     padding: 25px;
-    border: none;
+    border: 2px solid var(--roxo);
     border-radius: 12px;
-
+    background: var(--superficie);
+    color: var(--texto);
+    box-shadow: 0 0 30px #7b2fbe88;
 }
 dialog::backdrop{
-    background-color: #00000099;
+    background-color: #000000cc;
 }
 dialog h2{
     margin-bottom: 20px;
+    color: var(--dourado);
 }
+
 form label{
     display: block;
     margin: 14px 0 16px;
+    color: var(--texto-suave);
 }
 form input{
     width: 100%;
     padding: 11px;
-    border: 1px solid #ccc3b9;
+    margin-top: 6px;
+    background: var(--fundo);
+    color: var(--texto);
+    border: 1px solid var(--borda);
     border-radius: 6px;
     font-size: 15px;
 }
+form input:focus{
+    outline: none;
+    border-color: var(--turquesa);
+    box-shadow: 0 0 0 3px #2fc4b244;
+}
+
 .acoes{
     display: flex;
     justify-content: flex-end;
@@ -124,17 +186,13 @@ form input{
     margin-top: 24px;
 }
 button.cancelar{
-    background: #e7e1d9;
-    color: #252525;
+    background: var(--superficie-2);
+    color: var(--texto);
+    border: 1px solid var(--borda);
 }
 button.cancelar:hover{
-    background: #d5ccc1;
-}
-.capa img{
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+    background: var(--borda);
+    box-shadow: none;
 }
 
 .acoes-card{
@@ -148,8 +206,17 @@ button.cancelar:hover{
     font-size: 13px;
 }
 button.btn-editar{
-    background: #201c1a;
+    background: linear-gradient(135deg, var(--turquesa), #1c8f82);
+    color: #06201d;
+}
+button.btn-editar:hover{
+    background: linear-gradient(135deg, #4de0cd, var(--turquesa));
+    box-shadow: 0 6px 16px #2fc4b277;
 }
 button.btn-excluir{
-    background: #c0292b;;
+    background: linear-gradient(135deg, #d63a5c, #9c1f3d);
+}
+button.btn-excluir:hover{
+    background: linear-gradient(135deg, #f0506f, #d63a5c);
+    box-shadow: 0 6px 16px #d63a5c77;
 }

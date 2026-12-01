@@ -6,74 +6,74 @@ const mysql = require("mysql2")
 const db = mysql.createConnection({
     host: "localhost",
     user: "root",
-    password:"",
-    database:"db_geekstore"
+    password: "",
+    database: "db_geekstore"
 })
 
-db.connect((erro)=>{
-    if(erro){
+db.connect((erro) => {
+    if (erro) {
         console.error("Erro ao conectar o mysql:", erro)
     } else {
         console.log("Conectado ao BD com sucesso!")
     }
 })
-
-//Listar Discos
+//Listar Jogos
 const mostrarJogos = (req, res) => {
     const sql = "SELECT * from produtos"
 
-    db.query(sql,(erro, resultados)=>{
-        if(erro){
+    db.query(sql, (erro, resultados) => {
+        if (erro) {
             return res.status(500).send("Erro ao consultar o BD")
         }
         res.send(resultados)
     })
 }
-//Cadastrar Disco
-const novoJogo = (req, res)=>{
-    const{nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque}= req.body
+//Cadastrar Jogo
+const novoJogo = (req, res) => {
+    const { nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque } = req.body
 
-        if(nome && categoria && descricao && marca && preco && quantidade && imagem_url && data_lancamento && condicao && destaque){
-            const sql = "INSERT INTO discos (nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
-            const valores = [nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque]
+    if (nome && categoria && descricao && marca && preco && quantidade && imagem_url && data_lancamento && condicao && destaque) {
+        const sql = "INSERT INTO produtos (nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+        const valores = [nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque]
 
-            db.query(sql, valores, (erro, resultado)=>{
-                if(erro){
-                    return res.status(500).send("Erro ao inserir disco")
-                }
-                res.send("Disco cadastrado com sucesso")
-            })
-        }else{
-            res.status(400).send("Erro: Preencha todos os campos")
-        }
-}
-const atualizarDisco = (req,res)=>{
-    const {id} = req.params
-    const {album, artista, genero, imagem, preco}= req.body
-
-    if(album && artista && genero && imagem && preco){
-        const sql = "UPDATE discos SET album = ?, artista = ?, genero = ?, imagem_url = ?, preco = ? WHERE id = ?"
-        const valores = [album, artista, genero, imagem, preco, id]
-
-        db.query(sql,valores,(erro,resultado)=>{
-            if(erro){
-                return res.status(500).send("Erro ao atualizar disco")
+        db.query(sql, valores, (erro, resultado) => {
+            if (erro) {
+                console.error("Erro no INSERT:", erro.sqlMessage)
+                return res.status(500).send(erro.sqlMessage)
             }
-            res.send("Disco atualizado com sucesso")
+            res.send("Jogo cadastrado com sucesso")
         })
-    }else{
+    } else {
         res.status(400).send("Erro: Preencha todos os campos")
     }
 }
-const deletarDisco = (req, res)=>{
-    const {id} = req.params
-    const sql = "DELETE FROM discos WHERE id = ?"
+const atualizarJogo = (req, res) => {
+    const { id } = req.params
+    const { nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque } = req.body
 
-    db.query(sql,[id],(erro,resultado)=>{
-        if(erro){
-            return res.status(500).send("Erro ao deletar disco")
+    if (nome && categoria && descricao && marca && preco && quantidade && imagem_url && data_lancamento && condicao && destaque) {
+        const sql = "UPDATE produtos SET nome = ?, categoria = ?, descricao = ?,  marca = ?, preco = ?, quantidade = ?, imagem_url = ?, data_lancamento = ?, condicao = ?, destaque = ? WHERE id = ?"
+        const valores = [nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque, id]
+
+        db.query(sql, valores, (erro, resultado) => {
+            if (erro) {
+                return res.status(500).send("Erro ao atualizar jogo")
+            }
+            res.send("Jogo atualizado com sucesso")
+        })
+    } else {
+        res.status(400).send("Erro: Preencha todos os campos")
+    }
+}
+const deletarJogo = (req, res) => {
+    const { id } = req.params
+    const sql = "DELETE FROM produtos WHERE id = ?"
+
+    db.query(sql, [id], (erro, resultado) => {
+        if (erro) {
+            return res.status(500).send("Erro ao deletar jogo")
         }
-        res.send("Disco deletado com sucesso")
+        res.send("Jogo deletado com sucesso")
     })
 }
 //Middlewares
@@ -81,16 +81,16 @@ const app = express()
 
 app.use(cors())
 app.use(express.json())
-app.use(express.urlencoded({extended: true}))
+app.use(express.urlencoded({ extended: true }))
 
 const porta = 3000
 
 //Rotas
-app.get("/listar",mostrarDiscos)
-app.post("/cadastrar", novoDisco)
-app.put("/atualizar/:id", atualizarDisco)
-app.delete("/deletar/:id", deletarDisco)
+app.get("/listar", mostrarJogos)
+app.post("/cadastrar", novoJogo)
+app.put("/atualizar/:id", atualizarJogo)
+app.delete("/deletar/:id", deletarJogo)
 
-app.listen(porta,()=>{
-    console.log(`Servidor rodando (alegria) porta ${porta}`)
+app.listen(porta, () => {
+    console.log(`Servidor rodando (está orgulhoso ) porta ${porta}`)
 })
