@@ -1,6 +1,6 @@
 const mysql = require("mysql2")
 
-//Configuração conexão BD
+// Configuração conexão BD
 const db = mysql.createConnection({
     host: "localhost",
     user: "root",
