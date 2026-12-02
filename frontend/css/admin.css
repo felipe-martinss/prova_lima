@@ -276,11 +276,7 @@ fieldset{
     padding: 10px 14px 4px;
     margin-bottom: 16px;
 }
-legend{
-    padding: 0 6px;
-    color: var(--texto-suave);
-    font-size: 14px;
-}
+
 form label.opcao{
     display: inline-flex;
     align-items: center;

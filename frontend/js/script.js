@@ -1,13 +1,25 @@
+
 const API_URL = 'http://localhost:3000';
 
 const lista = document.querySelector('#listarJogos');
 const mensagemVazia = document.querySelector('#mensagemVazia');
+const botaoAdmin = document.querySelector('#btn-admin');
 
 let jogos = [];
 
 const modalDetalhes = document.createElement('dialog');
 modalDetalhes.id = 'modalDetalhes';
 document.body.appendChild(modalDetalhes);
+
+const auth = sessionStorage.getItem('auth');
+
+if (auth === '1' || auth === 'true') {
+    botaoAdmin.style.display = 'block';
+
+    botaoAdmin.addEventListener('click', () => {
+        window.location.href = './admin.html';
+    });
+}
 
 function formatarPreco(valor) {
     return Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -34,14 +46,17 @@ function criarLinha(rotulo, valor) {
 function criarImagem(jogo) {
     const capa = document.createElement('div');
     capa.className = 'capa';
+
     const imagem = document.createElement('img');
     imagem.src = jogo.imagem_url;
     imagem.alt = jogo.nome;
     imagem.loading = 'lazy';
+
     imagem.addEventListener('error', () => {
         imagem.remove();
         capa.textContent = 'Sem imagem';
     });
+
     capa.appendChild(imagem);
     return capa;
 }
@@ -80,11 +95,13 @@ function abrirDetalhes(jogo) {
 
     const acoes = document.createElement('div');
     acoes.className = 'acoes';
+
     const btnFechar = document.createElement('button');
     btnFechar.type = 'button';
     btnFechar.className = 'cancelar';
     btnFechar.textContent = 'Fechar';
     btnFechar.addEventListener('click', () => modalDetalhes.close());
+
     acoes.appendChild(btnFechar);
 
     modalDetalhes.replaceChildren(titulo, criarImagem(jogo), info, acoes);
@@ -113,6 +130,7 @@ function criarCard(jogo) {
     card.append(criarImagem(jogo), info);
 
     card.addEventListener('click', () => abrirDetalhes(jogo));
+
     card.addEventListener('keydown', evento => {
         if (evento.key === 'Enter' || evento.key === ' ') {
             evento.preventDefault();
@@ -132,16 +150,23 @@ function renderizar() {
     }
 
     mensagemVazia.style.display = 'none';
-    const ordenados = [...jogos].sort((a, b) => Number(b.destaque) - Number(a.destaque));
+
+    const ordenados = [...jogos].sort(
+        (a, b) => Number(b.destaque) - Number(a.destaque)
+    );
+
     ordenados.forEach(jogo => lista.appendChild(criarCard(jogo)));
 }
 
 async function carregarJogos() {
     try {
         const resposta = await fetch(`${API_URL}/listar`);
+
         if (!resposta.ok) throw new Error(`Erro HTTP ${resposta.status}`);
+
         jogos = await resposta.json();
         renderizar();
+
     } catch (erro) {
         console.error(erro);
         mostrarMensagem('Não foi possível carregar o catálogo. Verifique se a API está rodando.');

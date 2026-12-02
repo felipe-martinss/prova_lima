@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -14,8 +15,16 @@
             <h1>Wabbajack Bazaar 🎲</h1>
             <p>Venda de jogos e chaves aleatórias!</p>
         </div>
-        <a href="login.html" id="btnSair">Sair</a>
+
+        <nav class="acoes-header">
+            <button id="btn-admin" type="button" hidden>
+                Painel Administrativo
+            </button>
+
+            <a href="login.html" id="btnSair">Sair</a>
+        </nav>
     </header>
+
     <main class="container">
         <div class="titulo-secao">
             <div>
@@ -23,11 +32,11 @@
                 <p>Conheça os jogos disponíveis ou tente a sorte com uma chave aleatória</p>
             </div>
         </div>
+
         <section id="listarJogos" class="listar-jogos">
             <p id="mensagemVazia">Nenhum jogo cadastrado</p>
         </section>
     </main>
-
 
     <script src="js/script.js"></script>
 </body>

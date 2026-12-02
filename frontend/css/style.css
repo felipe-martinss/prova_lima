@@ -226,3 +226,44 @@ button.btn-excluir:hover{
     background: linear-gradient(135deg, #f0506f, #d63a5c);
     box-shadow: 0 6px 16px #d63a5c77;
 }
+
+
+.acoes-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+#btn-admin {
+    background: linear-gradient(135deg, var(--dourado), var(--dourado-escuro));
+    color: #1b1025;
+    border: 1px solid var(--dourado);
+    border-radius: 6px;
+    padding: 12px 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+}
+
+#btn-admin:hover {
+    background: linear-gradient(135deg, #ffdc70, var(--dourado));
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px #f0c24b55;
+}
+
+#btn-admin[hidden] {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 30px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .acoes-header {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+}
