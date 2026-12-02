@@ -27,6 +27,10 @@ body{
 }
 
 header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
     background: linear-gradient(135deg, #0b0612 0%, #2a0f4d 100%);
     color: var(--texto);
     padding: 60px 8%;
@@ -66,7 +70,7 @@ header p{
     color: var(--texto-suave);
 }
 
-button{
+button, #btnSair{
     border: none;
     border-radius: 6px;
     padding: 12px 16px;
@@ -75,8 +79,9 @@ button{
     font-weight: bold;
     cursor: pointer;
     transition: transform .15s, box-shadow .15s, background .15s;
+    text-decoration: none;
 }
-button:hover{
+button:hover, #btnSair:hover{
     background: linear-gradient(135deg, #9440e0, var(--roxo));
     transform: translateY(-2px);
     box-shadow: 0 6px 16px #7b2fbe88;
@@ -106,7 +111,7 @@ button:hover{
 }
 
 .capa{
-    height: 170px;
+    height: 300px;
     background: var(--superficie-2);
     color: var(--texto-suave);
     display: flex;
@@ -117,11 +122,12 @@ button:hover{
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     display: block;
 }
 
 .info-jogo{
-    padding: 18px;
+    padding: 10px;
 }
 .info-jogo h3{
     margin-bottom: 8px;

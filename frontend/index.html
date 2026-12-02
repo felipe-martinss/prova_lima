@@ -10,8 +10,11 @@
 
 <body>
     <header>
-        <h1>Wabbajack Bazaar 🎲</h1>
-        <p>Venda de jogos e chaves aleatórias!</p>
+        <div>
+            <h1>Wabbajack Bazaar 🎲</h1>
+            <p>Venda de jogos e chaves aleatórias!</p>
+        </div>
+        <a href="login.html" id="btnSair">Sair</a>
     </header>
     <main class="container">
         <div class="titulo-secao">
@@ -19,29 +22,14 @@
                 <h2>Nosso catálogo</h2>
                 <p>Conheça os jogos disponíveis ou tente a sorte com uma chave aleatória</p>
             </div>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <button id="btnGirar" type="button">🎲 Girar chave aleatória</button>
-            </div>
         </div>
         <section id="listarJogos" class="listar-jogos">
             <p id="mensagemVazia">Nenhum jogo cadastrado</p>
         </section>
     </main>
 
-    <dialog id="modalSorteio">
-        <h2>Sua chave aleatória</h2>
-        <div id="resultadoSorteio">
-            <p>Clique em girar para sortear um jogo.</p>
-        </div>
-        <div class="acoes">
-            <button type="button" id="btnFecharSorteio" class="cancelar">Fechar</button>
-            <button type="button" id="btnGirarNovamente">Girar novamente</button>
-        </div>
-    </dialog>
 
     <script src="js/script.js"></script>
-    <script src="js/roleta.js"></script>
-    <script src="js/roleta-web.js"></script>
 </body>
 
 </html>

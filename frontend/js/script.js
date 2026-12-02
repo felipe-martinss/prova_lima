@@ -5,8 +5,19 @@ const mensagemVazia = document.querySelector('#mensagemVazia');
 
 let jogos = [];
 
+const modalDetalhes = document.createElement('dialog');
+modalDetalhes.id = 'modalDetalhes';
+document.body.appendChild(modalDetalhes);
+
 function formatarPreco(valor) {
     return Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+
+function formatarData(valor) {
+    if (!valor) return '';
+    const data = new Date(valor);
+    if (isNaN(data)) return '';
+    return data.toLocaleDateString('pt-BR');
 }
 
 function mostrarMensagem(texto) {
@@ -14,10 +25,13 @@ function mostrarMensagem(texto) {
     mensagemVazia.style.display = 'block';
 }
 
-function criarCard(jogo) {
-    const card = document.createElement('article');
-    card.className = 'card-jogo';
+function criarLinha(rotulo, valor) {
+    const p = document.createElement('p');
+    p.textContent = `${rotulo}: ${valor}`;
+    return p;
+}
 
+function criarImagem(jogo) {
     const capa = document.createElement('div');
     capa.className = 'capa';
     const imagem = document.createElement('img');
@@ -29,6 +43,61 @@ function criarCard(jogo) {
         capa.textContent = 'Sem imagem';
     });
     capa.appendChild(imagem);
+    return capa;
+}
+
+function abrirDetalhes(jogo) {
+    const titulo = document.createElement('h2');
+    titulo.textContent = jogo.nome;
+
+    const info = document.createElement('div');
+    info.className = 'info-jogo';
+    info.style.padding = '18px 0 0';
+
+    info.append(
+        criarLinha('Categoria', jogo.categoria),
+        criarLinha('Marca', jogo.marca),
+        criarLinha('Condição', jogo.condicao)
+    );
+
+    const lancamento = formatarData(jogo.data_lancamento);
+    if (lancamento) info.appendChild(criarLinha('Lançamento', lancamento));
+
+    info.appendChild(
+        criarLinha('Estoque', Number(jogo.quantidade) > 0 ? `${jogo.quantidade} em estoque` : 'Esgotado')
+    );
+
+    if (jogo.destaque) info.appendChild(criarLinha('Destaque', 'Sim'));
+
+    const descricao = document.createElement('p');
+    descricao.textContent = jogo.descricao;
+    info.appendChild(descricao);
+
+    const preco = document.createElement('strong');
+    preco.className = 'preco';
+    preco.textContent = formatarPreco(jogo.preco);
+    info.appendChild(preco);
+
+    const acoes = document.createElement('div');
+    acoes.className = 'acoes';
+    const btnFechar = document.createElement('button');
+    btnFechar.type = 'button';
+    btnFechar.className = 'cancelar';
+    btnFechar.textContent = 'Fechar';
+    btnFechar.addEventListener('click', () => modalDetalhes.close());
+    acoes.appendChild(btnFechar);
+
+    modalDetalhes.replaceChildren(titulo, criarImagem(jogo), info, acoes);
+    modalDetalhes.showModal();
+}
+
+function criarCard(jogo) {
+    const card = document.createElement('article');
+    card.className = 'card-jogo';
+    card.style.cursor = 'pointer';
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `Ver detalhes de ${jogo.nome}`);
 
     const info = document.createElement('div');
     info.className = 'info-jogo';
@@ -36,18 +105,21 @@ function criarCard(jogo) {
     const titulo = document.createElement('h3');
     titulo.textContent = jogo.nome;
 
-    const detalhes = document.createElement('p');
-    detalhes.textContent = `${jogo.marca} • ${jogo.condicao}`;
-
-    const descricao = document.createElement('p');
-    descricao.textContent = jogo.descricao;
-
     const preco = document.createElement('strong');
     preco.className = 'preco';
     preco.textContent = formatarPreco(jogo.preco);
 
-    info.append(titulo, detalhes, descricao, preco);
-    card.append(capa, info);
+    info.append(titulo, preco);
+    card.append(criarImagem(jogo), info);
+
+    card.addEventListener('click', () => abrirDetalhes(jogo));
+    card.addEventListener('keydown', evento => {
+        if (evento.key === 'Enter' || evento.key === ' ') {
+            evento.preventDefault();
+            abrirDetalhes(jogo);
+        }
+    });
+
     return card;
 }
 

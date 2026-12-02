@@ -36,20 +36,13 @@ main{
     text-align: center;
     margin-bottom: 26px;
 }
-.logo h1{
-    font-size: 34px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    color: #f0c24b;
-    text-shadow: 2px 2px 0 #5d009b;
-}
-.logo span{
+.logo img{
     display: block;
-    margin-top: 6px;
-    font-size: 14px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: #2fc4b2;
+    width: 1000px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    align-items: center;
 }
 
 .titulo{
@@ -151,13 +144,4 @@ main{
 }
 .btn-entrar:active{
     transform: translateY(0);
-}
-
-@media (max-width: 480px){
-    .login{
-        padding: 28px 20px;
-    }
-    .logo h1{
-        font-size: 28px;
-    }
 }
