@@ -1,28 +1,28 @@
 const API_URL = 'http://localhost:3000';
 
-const catalogo = document.querySelector('#catalogoProdutos');
+const lista = document.querySelector('#listarJogos');
 const mensagemVazia = document.querySelector('#mensagemVazia');
-const mensagem = document.querySelector('#mensagem');
+
+let jogos = [];
 
 function formatarPreco(valor) {
     return Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 }
 
-function mostrarErro(texto) {
-    mensagem.textContent = texto;
-    mensagem.className = 'mensagem erro';
-    mensagem.style.display = 'block';
+function mostrarMensagem(texto) {
+    mensagemVazia.textContent = texto;
+    mensagemVazia.style.display = 'block';
 }
 
-function criarCard(produto) {
+function criarCard(jogo) {
     const card = document.createElement('article');
-    card.className = 'card-produto';
+    card.className = 'card-jogo';
 
     const capa = document.createElement('div');
     capa.className = 'capa';
     const imagem = document.createElement('img');
-    imagem.src = produto.imagem_url;
-    imagem.alt = produto.nome;
+    imagem.src = jogo.imagem_url;
+    imagem.alt = jogo.nome;
     imagem.loading = 'lazy';
     imagem.addEventListener('error', () => {
         imagem.remove();
@@ -30,64 +30,50 @@ function criarCard(produto) {
     });
     capa.appendChild(imagem);
 
-    if (produto.destaque) {
-        const selo = document.createElement('span');
-        selo.className = 'selo';
-        selo.textContent = 'Destaque';
-        capa.appendChild(selo);
-    }
-
     const info = document.createElement('div');
-    info.className = 'info-produto';
-
-    const categoria = document.createElement('span');
-    categoria.className = 'categoria';
-    categoria.textContent = produto.categoria;
+    info.className = 'info-jogo';
 
     const titulo = document.createElement('h3');
-    titulo.textContent = produto.nome;
+    titulo.textContent = jogo.nome;
 
-    const marca = document.createElement('p');
-    marca.className = 'marca';
-    marca.textContent = `${produto.marca} • ${produto.condicao}`;
+    const detalhes = document.createElement('p');
+    detalhes.textContent = `${jogo.marca} • ${jogo.condicao}`;
 
     const descricao = document.createElement('p');
-    descricao.className = 'descricao';
-    descricao.textContent = produto.descricao;
+    descricao.textContent = jogo.descricao;
 
     const preco = document.createElement('strong');
     preco.className = 'preco';
-    preco.textContent = formatarPreco(produto.preco);
+    preco.textContent = formatarPreco(jogo.preco);
 
-    const estoque = document.createElement('span');
-    estoque.className = produto.quantidade > 0 ? 'estoque' : 'estoque esgotado';
-    estoque.textContent = produto.quantidade > 0 ? `${produto.quantidade} em estoque` : 'Esgotado';
-
-    info.append(categoria, titulo, marca, descricao, preco, estoque);
+    info.append(titulo, detalhes, descricao, preco);
     card.append(capa, info);
     return card;
 }
 
-function renderizar(produtos) {
-    catalogo.innerHTML = '';
-    mensagemVazia.style.display = produtos.length === 0 ? 'block' : 'none';
+function renderizar() {
+    lista.querySelectorAll('.card-jogo').forEach(card => card.remove());
 
-    const ordenados = [...produtos].sort((a, b) => Number(b.destaque) - Number(a.destaque));
-    ordenados.forEach(produto => catalogo.appendChild(criarCard(produto)));
+    if (jogos.length === 0) {
+        mostrarMensagem('Nenhum jogo cadastrado');
+        return;
+    }
+
+    mensagemVazia.style.display = 'none';
+    const ordenados = [...jogos].sort((a, b) => Number(b.destaque) - Number(a.destaque));
+    ordenados.forEach(jogo => lista.appendChild(criarCard(jogo)));
 }
 
-async function carregarProdutos() {
+async function carregarJogos() {
     try {
         const resposta = await fetch(`${API_URL}/listar`);
         if (!resposta.ok) throw new Error(`Erro HTTP ${resposta.status}`);
-        const produtos = await resposta.json();
-        mensagem.style.display = 'none';
-        renderizar(produtos);
+        jogos = await resposta.json();
+        renderizar();
     } catch (erro) {
         console.error(erro);
-        mensagemVazia.style.display = 'none';
-        mostrarErro('Não foi possível carregar o catálogo. Tente novamente mais tarde.');
+        mostrarMensagem('Não foi possível carregar o catálogo. Verifique se a API está rodando.');
     }
 }
 
-carregarProdutos();
+carregarJogos();

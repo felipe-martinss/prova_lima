@@ -21,33 +21,12 @@
             </div>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                 <button id="btnGirar" type="button">🎲 Girar chave aleatória</button>
-                <button id="btnCadastrar" type="button">+ Cadastrar Jogo</button>
             </div>
         </div>
         <section id="listarJogos" class="listar-jogos">
             <p id="mensagemVazia">Nenhum jogo cadastrado</p>
         </section>
     </main>
-
-    <dialog id="modalCadastro">
-        <h2>Novo Jogo</h2>
-        <form id="formJogo">
-            <label for="nome">Nome do jogo</label>
-            <input type="text" id="nome" required>
-            <label for="plataforma">Plataforma</label>
-            <input type="text" id="plataforma" required>
-            <label for="genero">Gênero</label>
-            <input type="text" id="genero" required>
-            <label for="imagem">URL da imagem do jogo</label>
-            <input type="url" id="imagem" placeholder="https://site.com/capa.jpg" required>
-            <label for="preco">Preço (R$)</label>
-            <input type="number" id="preco" min="0.01" step="0.01" required>
-            <div class="acoes">
-                <button type="button" id="btnCancelar" class="cancelar">Cancelar</button>
-                <button type="submit">Salvar jogo</button>
-            </div>
-        </form>
-    </dialog>
 
     <dialog id="modalSorteio">
         <h2>Sua chave aleatória</h2>
