@@ -2,6 +2,14 @@ DROP DATABASE IF EXISTS db_geekstore;
 CREATE DATABASE db_geekstore;
 USE db_geekstore;
 
+CREATE TABLE usuarios(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    senha VARCHAR(100) NOT NULL,
+    administrador BOOLEAN
+);
+
 CREATE TABLE produtos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
@@ -17,6 +25,10 @@ CREATE TABLE produtos (
     data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
  
+ INSERT INTO usuarios (nome, email, senha, administrador) VALUES
+ ('João Gomes', 'joao@email.com', 'senha123', FALSE),
+ ('Adm Teste', 'adm@email.com', 'adm123', TRUE);
+
 
 INSERT INTO produtos (nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque) VALUES
 ('The Legend of Zelda: Ocarina of Time Remake', 'Jogos', 'Versão totalmente refeitada do clássico RPG de aventura da Nintendo com gráficos modernos e nova trilha sonora.', 'Nintendo', 299.90, 50, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRz2c2fN6AAJrji3ao3N5AtpU3CTdF2FjgXhBLxk-0r1YhW6in26Wikg7w&s=10', '2026-05-15', 'Novo', TRUE),
