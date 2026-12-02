@@ -1,7 +1,7 @@
 const mysql = require('mysql2/promise');
 
 const DB = { host: 'localhost', user: 'root', password: '', database: 'db_geekstore' };
-const TABELA = 'jogos';
+const TABELA = 'produtos';
 
 function calcularPesos(jogos) {
   return jogos.map(j => ({ ...j, peso: 1 / Math.max(Number(j.preco), 0.01) }));
