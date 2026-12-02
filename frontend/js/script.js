@@ -78,11 +78,9 @@ function abrirDetalhes(jogo) {
     const lancamento = formatarData(jogo.data_lancamento);
     if (lancamento) info.appendChild(criarLinha('Lançamento', lancamento));
 
-    info.appendChild(
+    info.append(
         criarLinha('Estoque', Number(jogo.quantidade) > 0 ? `${jogo.quantidade} em estoque` : 'Esgotado')
     );
-
-    if (jogo.destaque) info.appendChild(criarLinha('Destaque', 'Sim'));
 
     const descricao = document.createElement('p');
     descricao.textContent = jogo.descricao;
