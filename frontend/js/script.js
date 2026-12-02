@@ -100,7 +100,13 @@ function abrirDetalhes(jogo) {
     btnFechar.textContent = 'Fechar';
     btnFechar.addEventListener('click', () => modalDetalhes.close());
 
+    const btnComprar = document.createElement('button');
+    btnComprar.type = 'button'
+    btnComprar.className = 'comprar';
+    btnComprar.textContent = 'Comprar';
+
     acoes.appendChild(btnFechar);
+    acoes.appendChild(btnComprar);
 
     modalDetalhes.replaceChildren(titulo, criarImagem(jogo), info, acoes);
     modalDetalhes.showModal();
