@@ -1,180 +1,232 @@
+const API_URL = "http://localhost:3000"
 
-const API_URL = 'http://localhost:3000';
+const lista = document.querySelector('#listarJogos')
+const mensagemVazia = document.querySelector('#mensagemVazia')
+const botaoAdmin = document.querySelector('#btn-admin')
+const inputPesquisa = document.getElementById('buscaCatalogo')
+const selectCategoria = document.getElementById('filtroCategoria')
 
-const lista = document.querySelector('#listarJogos');
-const mensagemVazia = document.querySelector('#mensagemVazia');
-const botaoAdmin = document.querySelector('#btn-admin');
+let produtos = []
 
-let jogos = [];
+const modalDetalhes = document.createElement('dialog')
+modalDetalhes.id = 'modalDetalhes'
+document.body.appendChild(modalDetalhes)
 
-const modalDetalhes = document.createElement('dialog');
-modalDetalhes.id = 'modalDetalhes';
-document.body.appendChild(modalDetalhes);
-
-const auth = sessionStorage.getItem('auth');
+const auth = sessionStorage.getItem('auth')
 
 if (auth === '1' || auth === 'true') {
-    botaoAdmin.style.display = 'block';
+    botaoAdmin.style.display = 'block'
 
     botaoAdmin.addEventListener('click', () => {
-        window.location.href = './admin.html';
-    });
+        window.location.href = './admin.html'
+    })
 }
 
 function formatarPreco(valor) {
-    return Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    return Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 }
 
 function formatarData(valor) {
-    if (!valor) return '';
-    const data = new Date(valor);
-    if (isNaN(data)) return '';
-    return data.toLocaleDateString('pt-BR');
+    if (!valor) return ''
+    const data = new Date(valor)
+    if (isNaN(data)) return ''
+    return data.toLocaleDateString('pt-BR')
 }
 
 function mostrarMensagem(texto) {
-    mensagemVazia.textContent = texto;
-    mensagemVazia.style.display = 'block';
+    mensagemVazia.textContent = texto
+    mensagemVazia.style.display = 'block'
 }
 
 function criarLinha(rotulo, valor) {
-    const p = document.createElement('p');
-    p.textContent = `${rotulo}: ${valor}`;
-    return p;
+    const p = document.createElement('p')
+    p.textContent = `${rotulo}: ${valor}`
+    return p
 }
 
-function criarImagem(jogo) {
-    const capa = document.createElement('div');
-    capa.className = 'capa';
+function criarImagem(produto) {
+    const capa = document.createElement('div')
+    capa.classList.add('capa')
 
-    const imagem = document.createElement('img');
-    imagem.src = jogo.imagem_url;
-    imagem.alt = jogo.nome;
-    imagem.loading = 'lazy';
+    const imagem = document.createElement('img')
+    imagem.src = produto.imagem_url
+    imagem.alt = produto.nome
+    imagem.loading = 'lazy'
 
     imagem.addEventListener('error', () => {
-        imagem.remove();
-        capa.textContent = 'Sem imagem';
-    });
+        imagem.remove()
+        capa.textContent = 'Sem imagem'
+    })
 
-    capa.appendChild(imagem);
-    return capa;
+    capa.appendChild(imagem)
+    return capa
 }
 
-function abrirDetalhes(jogo) {
-    const titulo = document.createElement('h2');
-    titulo.textContent = jogo.nome;
+function abrirDetalhes(produto) {
+    const titulo = document.createElement('h2')
+    titulo.textContent = produto.nome
 
-    const info = document.createElement('div');
-    info.className = 'info-jogo';
-    info.style.padding = '18px 0 0';
-
-    info.append(
-        criarLinha('Categoria', jogo.categoria),
-        criarLinha('Marca', jogo.marca),
-        criarLinha('Condição', jogo.condicao)
-    );
-
-    const lancamento = formatarData(jogo.data_lancamento);
-    if (lancamento) info.appendChild(criarLinha('Lançamento', lancamento));
+    const info = document.createElement('div')
+    info.classList.add('info-jogo')
+    info.style.padding = '18px 0 0'
 
     info.append(
-        criarLinha('Estoque', Number(jogo.quantidade) > 0 ? `${jogo.quantidade} em estoque` : 'Esgotado')
-    );
+        criarLinha('Categoria', produto.categoria),
+        criarLinha('Marca', produto.marca),
+        criarLinha('Condição', produto.condicao)
+    )
 
-    const descricao = document.createElement('p');
-    descricao.textContent = jogo.descricao;
-    info.appendChild(descricao);
+    const lancamento = formatarData(produto.data_lancamento)
+    if (lancamento) info.appendChild(criarLinha('Lançamento', lancamento))
 
-    const preco = document.createElement('strong');
-    preco.className = 'preco';
-    preco.textContent = formatarPreco(jogo.preco);
-    info.appendChild(preco);
+    info.append(
+        criarLinha('Estoque', Number(produto.quantidade) > 0 ? `${produto.quantidade} em estoque` : 'Esgotado')
+    )
 
-    const acoes = document.createElement('div');
-    acoes.className = 'acoes';
+    const descricao = document.createElement('p')
+    descricao.textContent = produto.descricao
+    info.appendChild(descricao)
 
-    const btnFechar = document.createElement('button');
-    btnFechar.type = 'button';
-    btnFechar.className = 'cancelar';
-    btnFechar.textContent = 'Fechar';
-    btnFechar.addEventListener('click', () => modalDetalhes.close());
+    const preco = document.createElement('strong')
+    preco.classList.add('preco')
+    preco.textContent = formatarPreco(produto.preco)
+    info.appendChild(preco)
 
-    const btnComprar = document.createElement('button');
+    const acoes = document.createElement('div')
+    acoes.classList.add('acoes')
+
+    const btnFechar = document.createElement('button')
+    btnFechar.type = 'button'
+    btnFechar.classList.add('cancelar')
+    btnFechar.textContent = 'Fechar'
+    btnFechar.addEventListener('click', () => modalDetalhes.close())
+
+    const btnComprar = document.createElement('button')
     btnComprar.type = 'button'
-    btnComprar.className = 'comprar';
-    btnComprar.textContent = 'Comprar';
+    btnComprar.classList.add('comprar')
+    btnComprar.textContent = 'Comprar'
 
-    acoes.appendChild(btnFechar);
-    acoes.appendChild(btnComprar);
+    acoes.append(btnFechar, btnComprar)
 
-    modalDetalhes.replaceChildren(titulo, criarImagem(jogo), info, acoes);
-    modalDetalhes.showModal();
+    modalDetalhes.replaceChildren(titulo, criarImagem(produto), info, acoes)
+    modalDetalhes.showModal()
 }
 
-function criarCard(jogo) {
-    const card = document.createElement('article');
-    card.className = 'card-jogo';
-    card.style.cursor = 'pointer';
-    card.tabIndex = 0;
-    card.setAttribute('role', 'button');
-    card.setAttribute('aria-label', `Ver detalhes de ${jogo.nome}`);
+function criarCard(produto) {
+    const card = document.createElement('article')
+    card.classList.add('card-jogo')
+    card.style.cursor = 'pointer'
+    card.tabIndex = 0
+    card.setAttribute('role', 'button')
+    card.setAttribute('aria-label', `Ver detalhes de ${produto.nome}`)
 
-    const info = document.createElement('div');
-    info.className = 'info-jogo';
+    const info = document.createElement('div')
+    info.classList.add('info-disco')
+    info.classList.add('info-jogo')
 
-    const titulo = document.createElement('h3');
-    titulo.textContent = jogo.nome;
+    const titulo = document.createElement('h3')
+    titulo.textContent = produto.nome
 
-    const preco = document.createElement('strong');
-    preco.className = 'preco';
-    preco.textContent = formatarPreco(jogo.preco);
+    const preco = document.createElement('strong')
+    preco.classList.add('preco')
+    preco.textContent = formatarPreco(produto.preco)
 
-    info.append(titulo, preco);
-    card.append(criarImagem(jogo), info);
+    info.append(titulo, preco)
+    card.append(criarImagem(produto), info)
 
-    card.addEventListener('click', () => abrirDetalhes(jogo));
+    card.addEventListener('click', () => abrirDetalhes(produto))
 
     card.addEventListener('keydown', evento => {
         if (evento.key === 'Enter' || evento.key === ' ') {
-            evento.preventDefault();
-            abrirDetalhes(jogo);
+            evento.preventDefault()
+            abrirDetalhes(produto)
         }
-    });
+    })
 
-    return card;
+    return card
 }
 
-function renderizar() {
-    lista.querySelectorAll('.card-jogo').forEach(card => card.remove());
+function carregarCategorias() {
+    if (!selectCategoria) return
 
-    if (jogos.length === 0) {
-        mostrarMensagem('Nenhum jogo cadastrado');
-        return;
+    const condicaoAnterior = selectCategoria.value
+    const opcoesPadrao = ['Virtual', 'Fisico', 'Fisico e Virtual']
+    const condicoes = [...opcoesPadrao]
+
+    produtos.forEach(produto => {
+        if (produto.condicao && !condicoes.includes(produto.condicao)) {
+            condicoes.push(produto.condicao)
+        }
+    })
+
+    selectCategoria.innerHTML = '<option value="todos">Todas as opções</option>'
+
+    condicoes.forEach(condicao => {
+        const option = document.createElement('option')
+        option.value = condicao
+        option.textContent = condicao
+        selectCategoria.appendChild(option)
+    })
+
+    if (condicoes.includes(condicaoAnterior)) {
+        selectCategoria.value = condicaoAnterior
+    }
+}
+
+function renderizarProdutos() {
+    lista.querySelectorAll('.card-jogo').forEach(card => card.remove())
+
+    if (produtos.length === 0) {
+        mostrarMensagem('Nenhum produto cadastrado')
+        return
     }
 
-    mensagemVazia.style.display = 'none';
+    const textoBusca = inputPesquisa ? inputPesquisa.value.trim().toLowerCase() : ''
+    const condicaoEscolhida = selectCategoria ? selectCategoria.value : 'todos'
 
-    const ordenados = [...jogos].sort(
+    const filtrados = produtos.filter(produto => {
+        const bateCondicao = condicaoEscolhida === 'todos' || produto.condicao === condicaoEscolhida
+        const bateTexto =
+            produto.nome.toLowerCase().includes(textoBusca) ||
+            produto.marca.toLowerCase().includes(textoBusca)
+        return bateCondicao && bateTexto
+    })
+
+    if (filtrados.length === 0) {
+        mostrarMensagem('Nenhum produto encontrado')
+        return
+    }
+
+    mensagemVazia.style.display = 'none'
+
+    const ordenados = [...filtrados].sort(
         (a, b) => Number(b.destaque) - Number(a.destaque)
-    );
+    )
 
-    ordenados.forEach(jogo => lista.appendChild(criarCard(jogo)));
+    ordenados.forEach(produto => lista.appendChild(criarCard(produto)))
 }
 
-async function carregarJogos() {
+async function carregarProdutos() {
     try {
-        const resposta = await fetch(`${API_URL}/listar`);
+        const resposta = await fetch(API_URL + '/listar')
 
-        if (!resposta.ok) throw new Error(`Erro HTTP ${resposta.status}`);
+        if (!resposta.ok) throw new Error(`Erro HTTP ${resposta.status}`)
 
-        jogos = await resposta.json();
-        renderizar();
-
+        produtos = await resposta.json()
+        carregarCategorias()
+        renderizarProdutos()
     } catch (erro) {
-        console.error(erro);
-        mostrarMensagem('Não foi possível carregar o catálogo. Verifique se a API está rodando.');
+        console.error("Erro ao carregar produtos:", erro)
+        mostrarMensagem('Não foi possível carregar o catálogo. Verifique se a API está rodando.')
     }
 }
 
-carregarJogos();
+if (inputPesquisa) {
+    inputPesquisa.addEventListener('input', renderizarProdutos)
+}
+
+if (selectCategoria) {
+    selectCategoria.addEventListener('change', renderizarProdutos)
+}
+
+carregarProdutos()
