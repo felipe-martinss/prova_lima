@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="./css/login.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <main>
+        <section class="login">
+            <div class = "logo">
+                <h1>Wabbajack</h1>
+                <span>Loja virtual de jogos</span>
+            </div>
+
+            <div class="titulo">
+                <h2>Seja bem-vindo!</h2>
+                <p>
+                    Informe suas credenciais para continuar
+                </p>
+            </div>
+             <form id="formData">
+                <div class="campo">
+                    <label for="usuario">Usuário ou e-mail</label>
+                    <div class="input-area">
+                        <i class="fa-solid fa-user"></i>
+                        <input
+                            type="text" id="usuario" placeholder="Digite seu usuário" required>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="senha">Senha</label>
+                    <div class="input-area">
+                        <i class="fa-solid fa-lock"></i>
+                        <input
+                            type="password" id="senha" placeholder="Digite sua senha" required>
+                        <button type="button" id="mostrar-senha"  aria-label="Mostrar senha">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                     <button type="submit" class="btn-entrar">
+                    Entrar
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                </form>
+        </section>
+    </main>
+     <script src="./js/login.js"></script>
+</body>
+</html>
