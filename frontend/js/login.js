@@ -24,7 +24,6 @@ if (botaoMostrar) {
     botaoMostrar.addEventListener('click', alternarSenha);
 }
 
-// Evento de envio do formulário
 if (formulario) {
     formulario.addEventListener("submit", async (evento) => {
         evento.preventDefault();
@@ -47,20 +46,17 @@ if (formulario) {
 
             console.log("Resposta do servidor:", resposta);
 
-            // Verifica se as credenciais são válidas
             if (!resp.ok) {
                 alert(resposta.erro || "E-mail ou senha incorretos.");
                 return;
             }
 
-            // Salva os dados do usuário autenticado
             sessionStorage.setItem("id", resposta.id);
             sessionStorage.setItem("auth", resposta.auth);
 
             console.log("ID:", resposta.id);
             console.log("Auth:", resposta.auth);
 
-            // Redireciona após autenticação
             window.location.href = "../frontend/index.html";
 
         } catch (erro) {

@@ -1,17 +1,21 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Painel Administrativo | Wabbajack</title>
     <link rel="stylesheet" href="css/admin.css">
 </head>
+
 <body>
     <header class="topo">
         <div class="topo-conteudo">
             <a href="index.html" class="logo">
-                <img src="img/logo.png" alt="Logotipo da Wabbajack - Artigos Colecionáveis">
+                <img src="img/logo.png" alt="Logotipo da Wabbajack">
             </a>
+
             <nav>
                 <ul>
                     <li><a href="index.html">Início</a></li>
@@ -25,6 +29,129 @@
         <section>
             <div class="titulo-secao">
                 <div>
-                    <h1>Gerenciar</h1>
-                    <button id="btnCadastrar" type="button"> + Cadastrar Jogo
-            </button>
+                    <h1>Gerenciar Jogos</h1>
+                    <p>Gerencie os produtos cadastrados na Wabbajack Bazaar.</p>
+                </div>
+
+                <button id="btnCadastrar" type="button">
+                    + Cadastrar Jogo
+                </button>
+            </div>
+
+            <div id="mensagem" class="mensagem"></div>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Categoria</th>
+                            <th>Marca</th>
+                            <th>Preço</th>
+                            <th>Estoque</th>
+                            <th>Condição</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelaJogos">
+                    </tbody>
+                </table>
+
+                <p id="mensagemVazia">
+                    Nenhum jogo cadastrado.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="modalJogo">
+        <h2 id="tituloModal">Cadastrar Jogo</h2>
+
+        <form id="formJogo">
+            <input type="hidden" id="jogoId">
+
+            <label>
+                Nome do jogo
+                <input type="text" id="nome" required maxlength="100">
+            </label>
+
+            <div class="linha">
+                <label>
+                    Categoria
+                    <input type="text" id="categoria" required maxlength="50">
+                </label>
+
+                <label>
+                    Marca
+                    <input type="text" id="marca" required maxlength="100">
+                </label>
+            </div>
+
+            <label>
+                Descrição
+                <textarea id="descricao" rows="4" required></textarea>
+            </label>
+
+            <div class="linha">
+                <label>
+                    Preço
+                    <input type="number" id="preco" min="0" step="0.01" required>
+                </label>
+
+                <label>
+                    Quantidade
+                    <input type="number" id="quantidade" min="0" step="1" required>
+                </label>
+            </div>
+
+            <label>
+                URL da imagem
+                <input type="url" id="imagem_url" required>
+            </label>
+
+            <div class="linha">
+                <label>
+                    Data de lançamento
+                    <input type="date" id="data_lancamento" required>
+                </label>
+
+                <label>
+                    Condição
+                    <select id="condicao" required>
+                        <option value="">Selecione</option>
+                        <option value="Fisico">Fisico</option>
+                        <option value="virtual">Virutal</option>
+                        <option value="fisico_virtual">Fisico e Virtual</option>
+                    </select>
+                </label>
+            </div>
+
+            <fieldset>
+                <legend>Destaque</legend>
+
+                <label class="opcao">
+                    <input type="checkbox" id="destaque">
+                    Exibir como jogo em destaque
+                </label>
+            </fieldset>
+
+            <div class="acoes">
+                <button type="button" id="btnCancelar" class="cancelar">
+                    Cancelar
+                </button>
+
+                <button type="submit" id="btnSalvar">
+                    Salvar Jogo
+                </button>
+            </div>
+        </form>
+    </dialog>
+
+    <footer class="rodape">
+        <p>Wabbajack Bazaar - Painel Administrativo</p>
+    </footer>
+
+    <script src="js/admin.js"></script>
+</body>
+
+</html>
