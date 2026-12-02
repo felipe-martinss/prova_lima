@@ -1,95 +1,66 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wabbajack | Artigos Colecionáveis</title>
+    <title>Wabbajack Bazaar</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
-    <header class="topo">
-        <div class="topo-conteudo">
-            <a href="index.html" class="logo">
-                <img src="img/logo.png" alt="Logotipo da Wabbajack - Artigos Colecionáveis">
-            </a>
-            <nav>
-                <ul>
-                    <li><a href="#inicio" class="ativo">Início</a></li>
-                    <li><a href="#categorias">Categorias</a></li>
-                    <li><a href="#como-comprar">Como comprar</a></li>
-                    <li><a href="#catalogo">Catálogo</a></li>
-                    <li><a href="admin.html">Painel Administrativo</a></li>
-                </ul>
-            </nav>
-        </div>
+    <header>
+        <h1>Wabbajack Bazaar 🎲</h1>
+        <p>Venda de jogos e chaves aleatórias!</p>
     </header>
-
-    <main>
-        <section id="inicio" class="banner">
-            <img src="img/banner.png" alt="Banner da Wabbajack com chapéus de bobo da corte, dados e runas" class="banner-img">
-            <div class="banner-texto">
-                <h1>Wabbajack</h1>
-                <h2>Artigos colecionáveis para quem leva a diversão a sério</h2>
-                <p>Action figures, jogos de tabuleiro, dados de RPG, mangás e muito mais. <strong>Raridades</strong> e <em>novidades</em> escolhidas a dedo para a sua coleção.</p>
-                <a href="#catalogo" class="botao">Ver catálogo</a>
+    <main class="container">
+        <div class="titulo-secao">
+            <div>
+                <h2>Nosso catálogo</h2>
+                <p>Conheça os jogos disponíveis ou tente a sorte com uma chave aleatória</p>
             </div>
-        </section>
-
-        <section id="categorias" class="secao">
-            <h2>Categorias de produtos</h2>
-            <p class="subtitulo">Encontre o que combina com o seu universo.</p>
-            <ul class="lista-categorias">
-                <li>Action Figures</li>
-                <li>Colecionáveis</li>
-                <li>Jogos de Tabuleiro</li>
-                <li>RPG e Dados</li>
-                <li>Mangás e HQs</li>
-                <li>Games e Consoles</li>
-                <li>Vestuário</li>
-            </ul>
-        </section>
-
-        <section id="como-comprar" class="secao">
-            <h2>Como realizar uma compra</h2>
-            <p class="subtitulo">Em poucos passos o seu item chega até você.</p>
-            <ol class="lista-passos">
-                <li>Navegue pelo catálogo e escolha o produto desejado.</li>
-                <li>Confira o preço, a condição (novo ou usado) e o estoque disponível.</li>
-                <li>Entre em contato com a loja pelo e-mail ou pelo WhatsApp informados no rodapé.</li>
-                <li>Combine a forma de pagamento e a entrega.</li>
-                <li>Receba o produto e aproveite a sua coleção.</li>
-            </ol>
-        </section>
-
-        <section id="catalogo" class="secao">
-            <h2>Catálogo de produtos</h2>
-            <p class="subtitulo">Itens cadastrados na loja, atualizados em tempo real.</p>
-            <div id="mensagem" class="mensagem" role="status"></div>
-            <div id="catalogoProdutos" class="catalogo"></div>
-            <p id="mensagemVazia">Nenhum produto cadastrado.</p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button id="btnGirar" type="button">🎲 Girar chave aleatória</button>
+                <button id="btnCadastrar" type="button">+ Cadastrar Jogo</button>
+            </div>
+        </div>
+        <section id="listarJogos" class="listar-jogos">
+            <p id="mensagemVazia">Nenhum jogo cadastrado</p>
         </section>
     </main>
 
-    <footer class="rodape">
-        <div class="rodape-conteudo">
-            <div>
-                <h3>Wabbajack - Artigos Colecionáveis</h3>
-                <p>Sua loja de produtos do universo geek.</p>
+    <dialog id="modalCadastro">
+        <h2>Novo Jogo</h2>
+        <form id="formJogo">
+            <label for="nome">Nome do jogo</label>
+            <input type="text" id="nome" required>
+            <label for="plataforma">Plataforma</label>
+            <input type="text" id="plataforma" required>
+            <label for="genero">Gênero</label>
+            <input type="text" id="genero" required>
+            <label for="imagem">URL da imagem do jogo</label>
+            <input type="url" id="imagem" placeholder="https://site.com/capa.jpg" required>
+            <label for="preco">Preço (R$)</label>
+            <input type="number" id="preco" min="0.01" step="0.01" required>
+            <div class="acoes">
+                <button type="button" id="btnCancelar" class="cancelar">Cancelar</button>
+                <button type="submit">Salvar jogo</button>
             </div>
-            <div>
-                <h3>Contato</h3>
-                <p>contato@wabbajack.com.br</p>
-                <p>(14) 99999-9999</p>
-            </div>
-            <div>
-                <h3>Links</h3>
-                <p><a href="admin.html">Painel Administrativo</a></p>
-                <p><a href="https://developer.mozilla.org/pt-BR/" target="_blank" rel="noopener">Documentação MDN</a></p>
-            </div>
+        </form>
+    </dialog>
+
+    <dialog id="modalSorteio">
+        <h2>Sua chave aleatória</h2>
+        <div id="resultadoSorteio">
+            <p>Clique em girar para sortear um jogo.</p>
         </div>
-        <p class="copyright">&copy; 2026 Wabbajack. Todos os direitos reservados.</p>
-    </footer>
+        <div class="acoes">
+            <button type="button" id="btnFecharSorteio" class="cancelar">Fechar</button>
+            <button type="button" id="btnGirarNovamente">Girar novamente</button>
+        </div>
+    </dialog>
 
     <script src="js/script.js"></script>
 </body>
+
 </html>
