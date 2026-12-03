@@ -1,20 +1,19 @@
+
 const API_URL = 'http://localhost:3000';
 
-const tabela = document.querySelector('#tabelaJogos');
-const mensagemVazia = document.querySelector('#mensagemVazia');
-const mensagem = document.querySelector('#mensagem');
-const busca = document.querySelector('#busca');
+const tabela = document.getElementById('tabelaJogos');
+const mensagemVazia = document.getElementById('mensagemVazia');
+const mensagem = document.getElementById('mensagem');
 
-const modalJogo = document.querySelector('#modalJogo');
-const formulario = document.querySelector('#formJogo');
-
-const btnCadastrar = document.querySelector('#btnCadastrar');
-const btnCancelar = document.querySelector('#btnCancelar');
-const tituloModal = document.querySelector('#tituloModal');
+const modalJogo = document.getElementById('modalJogo');
+const formulario = document.getElementById('formJogo');
+const btnCadastrar = document.getElementById('btnCadastrar');
+const btnCancelar = document.getElementById('btnCancelar');
+const btnSalvar = document.getElementById('btnSalvar');
+const tituloModal = document.getElementById('tituloModal');
 
 let jogos = [];
 
-// Validação de autenticação que veio do seu login anterior
 const auth = sessionStorage.getItem('auth');
 
 if (auth !== '1' && auth !== 'true') {
@@ -30,7 +29,12 @@ function formatarPreco(valor) {
 
 function mostrarMensagem(texto, tipo) {
     mensagem.textContent = texto;
-    mensagem.className = `mensagem ${tipo}`;
+
+    if (!tipo) {
+        tipo = 'erro';
+    }
+
+    mensagem.className = 'mensagem ' + tipo;
     mensagem.style.display = 'block';
 
     setTimeout(() => {
@@ -41,6 +45,7 @@ function mostrarMensagem(texto, tipo) {
 function criarCelula(valor) {
     const td = document.createElement('td');
     td.textContent = valor;
+
     return td;
 }
 
@@ -55,21 +60,25 @@ function criarBotao(texto, classe, acao) {
     return botao;
 }
 
-function renderizarTabela(lista = jogos) {
+function renderizarTabela() {
     tabela.replaceChildren();
 
-    if (lista.length === 0) {
-        if (mensagemVazia) mensagemVazia.style.display = 'block';
+    if (jogos.length === 0) {
+        if (mensagemVazia) {
+            mensagemVazia.style.display = 'block';
+        }
+
         return;
     }
 
-    if (mensagemVazia) mensagemVazia.style.display = 'none';
+    if (mensagemVazia) {
+        mensagemVazia.style.display = 'none';
+    }
 
-    lista.forEach(jogo => {
+    jogos.forEach(jogo => {
         const linha = document.createElement('tr');
 
         linha.append(
-            criarCelula(jogo.id),
             criarCelula(jogo.nome),
             criarCelula(jogo.categoria),
             criarCelula(jogo.marca),
@@ -104,12 +113,12 @@ async function carregarJogos() {
         const resposta = await fetch(`${API_URL}/listar`);
 
         if (!resposta.ok) {
-            throw new Error(`Erro HTTP ${resposta.status}`);
+            mostrarMensagem(`Erro HTTP ${resposta.status}`);
+            return;
         }
 
         jogos = await resposta.json();
-        
-        // Garante que o retorno é um array antes de renderizar
+
         if (!Array.isArray(jogos)) {
             jogos = [];
         }
@@ -118,44 +127,55 @@ async function carregarJogos() {
 
     } catch (erro) {
         console.error('Erro ao carregar jogos:', erro);
-        mostrarMensagem('Não foi possível carregar os jogos.', 'erro');
+        mostrarMensagem('Não foi possível carregar os jogos.');
     }
 }
 
 function abrirCadastro() {
     formulario.reset();
 
-    const inputId = document.querySelector('#jogoId');
-    if (inputId) inputId.value = '';
-
     tituloModal.textContent = 'Cadastrar Jogo';
-    const btnSalvar = document.querySelector('#btnSalvar');
-    if (btnSalvar) btnSalvar.textContent = 'Cadastrar';
 
-    if (modalJogo) modalJogo.showModal();
+    if (btnSalvar) {
+        btnSalvar.textContent = 'Cadastrar';
+    }
+
+    if (modalJogo) {
+        modalJogo.showModal();
+    }
 }
 
 function editarJogo(jogo) {
-    document.querySelector('#jogoId').value = jogo.id;
-    document.querySelector('#nome').value = jogo.nome;
-    document.querySelector('#categoria').value = jogo.categoria;
-    document.querySelector('#descricao').value = jogo.descricao;
-    document.querySelector('#marca').value = jogo.marca;
-    document.querySelector('#preco').value = jogo.preco;
-    document.querySelector('#quantidade').value = jogo.quantidade;
-    document.querySelector('#imagem_url').value = jogo.imagem_url;
+    document.getElementById('nome').value = jogo.nome;
+    document.getElementById('categoria').value = jogo.categoria;
+    document.getElementById('descricao').value = jogo.descricao;
+    document.getElementById('marca').value = jogo.marca;
+    document.getElementById('preco').value = jogo.preco;
+    document.getElementById('quantidade').value = jogo.quantidade;
+    document.getElementById('imagem_url').value = jogo.imagem_url;
 
-    const data = jogo.data_lancamento
-        ? new Date(jogo.data_lancamento).toISOString().slice(0, 10)
-        : '';
+    let data = '';
 
-    document.querySelector('#data_lancamento').value = data;
-    document.querySelector('#condicao').value = jogo.condicao;
-    document.querySelector('#destaque').checked =
-        jogo.destaque === true || Number(jogo.destaque) === 1;
+    if (jogo.data_lancamento) {
+        data = new Date(jogo.data_lancamento).toISOString().slice(0, 10);
+    }
+
+    document.getElementById('data_lancamento').value = data;
+    document.getElementById('condicao').value = jogo.condicao;
+
+    if (jogo.destaque === true || Number(jogo.destaque) === 1) {
+        document.getElementById('destaque').checked = true;
+    } else {
+        document.getElementById('destaque').checked = false;
+    }
+
+    document.getElementById('jogoId').value = jogo.id;
 
     tituloModal.textContent = 'Editar Jogo';
-    document.querySelector('#btnSalvar').textContent = 'Salvar Alterações';
+
+    if (btnSalvar) {
+        btnSalvar.textContent = 'Salvar Alterações';
+    }
 
     modalJogo.showModal();
 }
@@ -163,25 +183,31 @@ function editarJogo(jogo) {
 async function salvarJogo(evento) {
     evento.preventDefault();
 
-    const id = document.querySelector('#jogoId').value;
+    const id = document.getElementById('jogoId').value;
 
     const jogo = {
-        nome: document.querySelector('#nome').value.trim(),
-        categoria: document.querySelector('#categoria').value.trim(),
-        descricao: document.querySelector('#descricao').value.trim(),
-        marca: document.querySelector('#marca').value.trim(),
-        preco: Number(document.querySelector('#preco').value),
-        quantidade: Number(document.querySelector('#quantidade').value),
-        imagem_url: document.querySelector('#imagem_url').value.trim(),
-        data_lancamento: document.querySelector('#data_lancamento').value,
-        condicao: document.querySelector('#condicao').value,
-        destaque: document.querySelector('#destaque').checked
+        nome: document.getElementById('nome').value.trim(),
+        categoria: document.getElementById('categoria').value.trim(),
+        descricao: document.getElementById('descricao').value.trim(),
+        marca: document.getElementById('marca').value.trim(),
+        preco: Number(document.getElementById('preco').value),
+        quantidade: Number(document.getElementById('quantidade').value),
+        imagem_url: document.getElementById('imagem_url').value.trim(),
+        data_lancamento: document.getElementById('data_lancamento').value,
+        condicao: document.getElementById('condicao').value,
+        destaque: document.getElementById('destaque').checked
     };
 
-    const metodo = id ? 'PUT' : 'POST';
-    const url = id
-        ? `${API_URL}/atualizar/${id}`
-        : `${API_URL}/cadastrar`;
+    let metodo;
+    let url;
+
+    if (id) {
+        metodo = 'PUT';
+        url = `${API_URL}/atualizar/${id}`;
+    } else {
+        metodo = 'POST';
+        url = `${API_URL}/cadastrar`;
+    }
 
     try {
         const resposta = await fetch(url, {
@@ -192,41 +218,36 @@ async function salvarJogo(evento) {
             body: JSON.stringify(jogo)
         });
 
-        const resultado = await resposta.text();
-
         if (!resposta.ok) {
-            throw new Error(resultado || 'Erro ao salvar jogo.');
+            mostrarMensagem('Erro ao salvar jogo.');
+            return;
         }
 
         modalJogo.close();
 
-        mostrarMensagem(
-            id ? 'Jogo atualizado com sucesso!' : 'Jogo cadastrado com sucesso!',
-            'sucesso'
-        );
+        if (id) {
+            mostrarMensagem('Jogo atualizado com sucesso!', 'sucesso');
+        } else {
+            mostrarMensagem('Jogo cadastrado com sucesso!', 'sucesso');
+        }
 
         await carregarJogos();
 
     } catch (erro) {
         console.error('Erro ao salvar jogo:', erro);
-        mostrarMensagem(erro.message, 'erro');
+        mostrarMensagem('Erro de conexão com o servidor.');
     }
 }
 
 async function excluirJogo(id) {
-    const confirmar = confirm('Tem certeza de que deseja excluir este jogo?');
-
-    if (!confirmar) return;
-
     try {
         const resposta = await fetch(`${API_URL}/deletar/${id}`, {
             method: 'DELETE'
         });
 
-        const resultado = await resposta.text();
-
         if (!resposta.ok) {
-            throw new Error(resultado || 'Erro ao excluir jogo.');
+            mostrarMensagem('Erro ao excluir jogo.');
+            return;
         }
 
         mostrarMensagem('Jogo excluído com sucesso!', 'sucesso');
@@ -235,22 +256,13 @@ async function excluirJogo(id) {
 
     } catch (erro) {
         console.error('Erro ao excluir jogo:', erro);
-        mostrarMensagem(erro.message, 'erro');
+        mostrarMensagem('Erro de conexão com o servidor.');
     }
 }
 
-function pesquisarJogos() {
-    const termo = busca.value.trim().toLowerCase();
-
-    const filtrados = jogos.filter(jogo =>
-        jogo.nome.toLowerCase().includes(termo)
-    );
-
-    renderizarTabela(filtrados);
+if (btnCadastrar) {
+    btnCadastrar.addEventListener('click', abrirCadastro);
 }
-
-// Listeners de eventos da página
-if (btnCadastrar) btnCadastrar.addEventListener('click', abrirCadastro);
 
 if (btnCancelar) {
     btnCancelar.addEventListener('click', () => {
@@ -258,9 +270,8 @@ if (btnCancelar) {
     });
 }
 
-if (formulario) formulario.addEventListener('submit', salvarJogo);
+if (formulario) {
+    formulario.addEventListener('submit', salvarJogo);
+}
 
-if (busca) busca.addEventListener('input', pesquisarJogos);
-
-// Carrega os dados ao iniciar a página
 carregarJogos();

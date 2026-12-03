@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:3000";
+const API_URL = 'http://localhost:3000';
 
 const inputSenha = document.getElementById('senha');
 const botaoMostrar = document.getElementById('mostrar-senha');
@@ -25,7 +25,7 @@ if (botaoMostrar) {
 }
 
 if (formulario) {
-    formulario.addEventListener("submit", async (evento) => {
+    formulario.addEventListener('submit', async (evento) => {
         evento.preventDefault();
 
         const loginUsuario = {
@@ -34,34 +34,29 @@ if (formulario) {
         };
 
         try {
-            const resp = await fetch(API_URL + "/login", {
-                method: "POST",
+            const resposta = await fetch(API_URL + '/login', {
+                method: 'POST',
                 headers: {
-                    "Content-Type": "application/json"
+                    'Content-Type': 'application/json'
                 },
                 body: JSON.stringify(loginUsuario)
             });
 
-            const resposta = await resp.json();
+            const dados = await resposta.json();
 
-            console.log("Resposta do servidor:", resposta);
-
-            if (!resp.ok) {
-                alert(resposta.erro || "E-mail ou senha incorretos.");
+            if (!resposta.ok) {
+                alert(dados.erro || 'E-mail ou senha incorretos.');
                 return;
             }
 
-            sessionStorage.setItem("id", resposta.id);
-            sessionStorage.setItem("auth", resposta.auth);
+            sessionStorage.setItem('id', dados.id);
+            sessionStorage.setItem('auth', dados.auth);
 
-            console.log("ID:", resposta.id);
-            console.log("Auth:", resposta.auth);
-
-            window.location.href = "../frontend/index.html";
+            window.location.href = '../frontend/index.html';
 
         } catch (erro) {
-            console.error("Erro na requisição:", erro);
-            alert("Erro de conexão com o servidor.");
+            console.error('Erro na requisição:', erro);
+            alert('Erro de conexão com o servidor.');
         }
     });
 }

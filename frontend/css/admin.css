@@ -1,17 +1,3 @@
-:root{
-    --fundo: #0b0612;
-    --superficie: #160d24;
-    --superficie-2: #1f1233;
-    --roxo: #7b2fbe;
-    --roxo-escuro: #5d009b;
-    --dourado: #f0c24b;
-    --turquesa: #2fc4b2;
-    --texto: #f2ecfa;
-    --texto-suave: #a99bc2;
-    --borda: #3a2760;
-    --erro: #d63a5c;
-}
-
 *{
     margin: 0;
     padding: 0;
@@ -20,8 +6,8 @@
 
 body{
     font-family: arial, sans-serif;
-    background: var(--fundo);
-    color: var(--texto);
+    background: #0b0612;
+    color: #f2ecfa;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -34,8 +20,8 @@ a{
 
 .topo{
     background: linear-gradient(135deg, #0b0612 0%, #2a0f4d 100%);
-    border-bottom: 4px solid var(--dourado);
-    box-shadow: 0 4px 24px #7b2fbe66;
+    border-bottom: 4px solid #f0c24b;
+    box-shadow: 0 4px 24px rgba(123, 47, 190, 0.4);
     padding: 12px 8%;
 }
 .topo-conteudo{
@@ -58,14 +44,14 @@ nav a{
     display: block;
     padding: 10px 16px;
     border-radius: 6px;
-    color: var(--texto-suave);
+    color: #a99bc2;
     font-weight: bold;
     transition: background .2s, color .2s;
 }
 nav a:hover,
 nav a.ativo{
-    background: var(--superficie-2);
-    color: var(--dourado);
+    background: #1f1233;
+    color: #f0c24b;
 }
 
 .container{
@@ -85,51 +71,51 @@ nav a.ativo{
     margin-bottom: 25px;
 }
 .titulo-secao h1{
-    color: var(--dourado);
+    color: #f0c24b;
     margin-bottom: 6px;
 }
 .titulo-secao p{
-    color: var(--texto-suave);
+    color: #a99bc2;
 }
 
 button{
     border: none;
     border-radius: 6px;
     padding: 12px 16px;
-    background: linear-gradient(135deg, var(--roxo), var(--roxo-escuro));
+    background: linear-gradient(135deg, #7b2fbe, #5d009b);
     color: white;
     font-weight: bold;
     cursor: pointer;
     transition: transform .15s, box-shadow .15s, background .15s;
 }
 button:hover{
-    background: linear-gradient(135deg, #9440e0, var(--roxo));
+    background: linear-gradient(135deg, #9440e0, #7b2fbe);
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px #7b2fbe88;
+    box-shadow: 0 6px 16px rgba(123, 47, 190, 0.533);
 }
 button.cancelar{
-    background: var(--superficie-2);
-    border: 1px solid var(--borda);
-    color: var(--texto);
+    background: #1f1233;
+    border: 1px solid #3a2760;
+    color: #f2ecfa;
 }
 button.cancelar:hover{
-    background: var(--borda);
+    background: #3a2760;
     box-shadow: none;
 }
 button.btn-editar{
-    background: linear-gradient(135deg, var(--turquesa), #1c8f82);
+    background: linear-gradient(135deg, #2fc4b2, #1c8f82);
     color: #06201d;
 }
 button.btn-editar:hover{
-    background: linear-gradient(135deg, #4de0cd, var(--turquesa));
-    box-shadow: 0 6px 16px #2fc4b277;
+    background: linear-gradient(135deg, #4de0cd, #2fc4b2);
+    box-shadow: 0 6px 16px rgba(47, 196, 178, 0.467);
 }
 button.btn-excluir{
     background: linear-gradient(135deg, #d63a5c, #9c1f3d);
 }
 button.btn-excluir:hover{
     background: linear-gradient(135deg, #f0506f, #d63a5c);
-    box-shadow: 0 6px 16px #d63a5c77;
+    box-shadow: 0 6px 16px rgba(214, 58, 92, 0.467);
 }
 
 .barra-busca{
@@ -138,7 +124,7 @@ button.btn-excluir:hover{
 .barra-busca label{
     display: block;
     margin-bottom: 6px;
-    color: var(--texto-suave);
+    color: #a99bc2;
     font-size: 14px;
 }
 
@@ -152,9 +138,9 @@ textarea{
     width: 100%;
     padding: 11px;
     margin-top: 6px;
-    background: var(--fundo);
-    color: var(--texto);
-    border: 1px solid var(--borda);
+    background: #0b0612;
+    color: #f2ecfa;
+    border: 1px solid #3a2760;
     border-radius: 6px;
     font-size: 15px;
     font-family: inherit;
@@ -163,8 +149,8 @@ input:focus,
 select:focus,
 textarea:focus{
     outline: none;
-    border-color: var(--turquesa);
-    box-shadow: 0 0 0 3px #2fc4b244;
+    border-color: #2fc4b2;
+    box-shadow: 0 0 0 3px rgba(47, 196, 178, 0.267);
 }
 input[type="date"]{
     color-scheme: dark;
@@ -181,55 +167,55 @@ textarea{
     font-weight: bold;
 }
 .mensagem.sucesso{
-    background: #2fc4b222;
-    border: 1px solid var(--turquesa);
-    color: var(--turquesa);
+    background: rgba(47, 196, 178, 0.133);
+    border: 1px solid #2fc4b2;
+    color: #2fc4b2;
 }
 .mensagem.erro{
-    background: #d63a5c22;
-    border: 1px solid var(--erro);
+    background: rgba(214, 58, 92, 0.133);
+    border: 1px solid #d63a5c;
     color: #ff8fa8;
 }
 #mensagemVazia{
     display: none;
     text-align: center;
     padding: 30px;
-    color: var(--texto-suave);
+    color: #a99bc2;
 }
 
 .tabela-wrapper{
     overflow-x: auto;
-    border: 1px solid var(--borda);
+    border: 1px solid #3a2760;
     border-radius: 10px;
-    box-shadow: 0 4px 14px #00000099;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
 }
 table{
     width: 100%;
     border-collapse: collapse;
-    background: var(--superficie);
+    background: #160d24;
     min-width: 760px;
 }
 thead{
-    background: linear-gradient(135deg, var(--roxo-escuro), #3b1366);
+    background: linear-gradient(135deg, #5d009b, #3b1366);
 }
 th{
     text-align: left;
     padding: 14px;
-    color: var(--dourado);
+    color: #f0c24b;
     font-size: 14px;
     text-transform: uppercase;
     letter-spacing: .5px;
 }
 td{
     padding: 12px 14px;
-    border-top: 1px solid var(--borda);
+    border-top: 1px solid #3a2760;
     font-size: 14px;
 }
 tbody tr{
     transition: background .2s;
 }
 tbody tr:hover{
-    background: var(--superficie-2);
+    background: #1f1233;
 }
 td:last-child{
     white-space: nowrap;
@@ -246,23 +232,23 @@ dialog{
     overflow-y: auto;
     margin: auto;
     padding: 25px;
-    background: var(--superficie);
-    color: var(--texto);
-    border: 2px solid var(--roxo);
+    background: #160d24;
+    color: #f2ecfa;
+    border: 2px solid #7b2fbe;
     border-radius: 12px;
-    box-shadow: 0 0 30px #7b2fbe88;
+    box-shadow: 0 0 30px rgba(123, 47, 190, 0.533);
 }
 dialog::backdrop{
-    background-color: #000000cc;
+    background-color: rgba(0, 0, 0, 0.8);
 }
 dialog h2{
     margin-bottom: 20px;
-    color: var(--dourado);
+    color: #f0c24b;
 }
 form label{
     display: block;
     margin-bottom: 16px;
-    color: var(--texto-suave);
+    color: #a99bc2;
     font-size: 14px;
 }
 .linha{
@@ -271,7 +257,7 @@ form label{
     gap: 14px;
 }
 fieldset{
-    border: 1px solid var(--borda);
+    border: 1px solid #3a2760;
     border-radius: 6px;
     padding: 10px 14px 4px;
     margin-bottom: 16px;
@@ -282,13 +268,13 @@ form label.opcao{
     align-items: center;
     gap: 6px;
     margin-right: 18px;
-    color: var(--texto);
+    color: #f2ecfa;
     cursor: pointer;
 }
 form label.opcao input{
     width: auto;
     margin: 0;
-    accent-color: var(--turquesa);
+    accent-color: #2fc4b2;
 }
 form label.check{
     display: flex;
@@ -304,8 +290,8 @@ form label.check{
     text-align: center;
     padding: 20px;
     background: #07030d;
-    border-top: 1px solid var(--borda);
-    color: var(--texto-suave);
+    border-top: 1px solid #3a2760;
+    color: #a99bc2;
     font-size: 14px;
 }
 

@@ -20,7 +20,7 @@ const mostrarJogos = (req, res) => {
 const novoJogo = (req, res) => {
     const { nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque } = req.body
 
-    if (nome && categoria && descricao && marca && preco && quantidade && imagem_url && data_lancamento && condicao && destaque) {
+    if (nome && categoria && descricao && marca && preco && quantidade && imagem_url && data_lancamento && condicao) {
         const sql = "INSERT INTO produtos (nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
         const valores = [nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque]
 
@@ -40,7 +40,7 @@ const atualizarJogo = (req, res) => {
     const { id } = req.params
     const { nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque } = req.body
 
-    if (nome && categoria && descricao && marca && preco && quantidade && imagem_url && data_lancamento && condicao && destaque) {
+    if (nome && categoria && descricao && marca && preco && quantidade && imagem_url && data_lancamento && condicao) {
         const sql = "UPDATE produtos SET nome = ?, categoria = ?, descricao = ?,  marca = ?, preco = ?, quantidade = ?, imagem_url = ?, data_lancamento = ?, condicao = ?, destaque = ? WHERE id = ?"
         const valores = [nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque, id]
 
