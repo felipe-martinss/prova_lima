@@ -267,3 +267,49 @@ button.btn-excluir:hover{
         flex-wrap: wrap;
     }
 }
+
+.navbar{
+    margin-bottom: 24px;
+}
+
+.navbar nav{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+}
+
+#buscaCatalogo,
+#filtroCategoria{
+    padding: 10px 14px;
+    background: var(--fundo);
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+#buscaCatalogo{
+    flex: 1;
+    min-width: 220px;
+}
+
+#filtroCategoria{
+    min-width: 200px;
+    cursor: pointer;
+}
+
+#buscaCatalogo::placeholder{
+    color: var(--texto-suave);
+}
+
+#buscaCatalogo:focus,
+#filtroCategoria:focus{
+    outline: none;
+    border-color: var(--turquesa);
+    box-shadow: 0 0 0 3px #2fc4b244;
+}
