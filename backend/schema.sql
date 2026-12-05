@@ -25,9 +25,12 @@ CREATE TABLE produtos (
     data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
  
- INSERT INTO usuarios (nome, email, senha, administrador) VALUES
- ('João Gomes', 'joao@email.com', 'senha123', FALSE),
- ('Adm Teste', 'adm@email.com', 'adm123', TRUE);
+INSERT INTO usuarios (nome, email, senha, administrador) VALUES
+('João Gomes', 'joao@email.com', 'senha123', FALSE),
+('Maria Oliveira', 'maria@email.com', 'maria123', FALSE),
+('Pedro Santos', 'pedro@email.com', 'pedro123', FALSE),
+('Administrador Principal', 'admin@email.com', 'admin123', TRUE),
+('Administrador Secundário', 'admin2@email.com', 'admin456', TRUE);
 
 
 INSERT INTO produtos (nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque) VALUES
