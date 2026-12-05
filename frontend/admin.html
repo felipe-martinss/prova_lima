@@ -115,15 +115,25 @@
                     <input type="date" id="data_lancamento" required>
                 </label>
 
-                <label>
-                    Condição
-                    <select id="condicao" required>
-                        <option value="">Selecione</option>
-                        <option value="Fisico">Fisico</option>
-                        <option value="virtual">Virutal</option>
-                        <option value="fisico_virtual">Fisico e Virtual</option>
-                    </select>
-                </label>
+
+             <fieldset>
+             <legend>Condição</legend>
+
+              <label class="opcao">
+                  <input type="radio" name="condicao" value="Fisico" required>
+                    Físico
+             </label>
+
+            <label class="opcao">
+                 <input type="radio" name="condicao" value="Virtual">
+                     Virtual
+            </label>
+
+    <label class="opcao">
+        <input type="radio" name="condicao" value="Fisico e Virtual">
+        Físico e Virtual
+    </label>
+</fieldset>
             </div>
 
             <fieldset>

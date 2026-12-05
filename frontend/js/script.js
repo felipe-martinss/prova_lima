@@ -1,8 +1,9 @@
+
 const API_URL = "http://localhost:3000"
 
-const lista = document.querySelector('#listarJogos')
-const mensagemVazia = document.querySelector('#mensagemVazia')
-const botaoAdmin = document.querySelector('#btn-admin')
+const lista = document.getElementById('listarJogos')
+const mensagemVazia = document.getElementById('mensagemVazia')
+const botaoAdmin = document.getElementById('btn-admin')
 const inputPesquisa = document.getElementById('buscaCatalogo')
 const selectCategoria = document.getElementById('filtroCategoria')
 
@@ -15,21 +16,33 @@ document.body.appendChild(modalDetalhes)
 const auth = sessionStorage.getItem('auth')
 
 if (auth === '1' || auth === 'true') {
-    botaoAdmin.style.display = 'block'
+    if (botaoAdmin) {
+        botaoAdmin.hidden = false
 
-    botaoAdmin.addEventListener('click', () => {
-        window.location.href = './admin.html'
-    })
+        botaoAdmin.addEventListener('click', function() {
+            window.location.href = './admin.html'
+        })
+    }
 }
 
 function formatarPreco(valor) {
-    return Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+    return Number(valor).toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+    })
 }
 
 function formatarData(valor) {
-    if (!valor) return ''
+    if (!valor) {
+        return ''
+    }
+
     const data = new Date(valor)
-    if (isNaN(data)) return ''
+
+    if (isNaN(data.getTime())) {
+        return ''
+    }
+
     return data.toLocaleDateString('pt-BR')
 }
 
@@ -40,7 +53,8 @@ function mostrarMensagem(texto) {
 
 function criarLinha(rotulo, valor) {
     const p = document.createElement('p')
-    p.textContent = `${rotulo}: ${valor}`
+    p.textContent = rotulo + ': ' + valor
+
     return p
 }
 
@@ -53,12 +67,13 @@ function criarImagem(produto) {
     imagem.alt = produto.nome
     imagem.loading = 'lazy'
 
-    imagem.addEventListener('error', () => {
+    imagem.addEventListener('error', function() {
         imagem.remove()
         capa.textContent = 'Sem imagem'
     })
 
     capa.appendChild(imagem)
+
     return capa
 }
 
@@ -70,18 +85,21 @@ function abrirDetalhes(produto) {
     info.classList.add('info-jogo')
     info.style.padding = '18px 0 0'
 
-    info.append(
-        criarLinha('Categoria', produto.categoria),
-        criarLinha('Marca', produto.marca),
-        criarLinha('Condição', produto.condicao)
-    )
+    info.appendChild(criarLinha('Categoria', produto.categoria))
+    info.appendChild(criarLinha('Marca', produto.marca))
+    info.appendChild(criarLinha('Condição', produto.condicao))
 
     const lancamento = formatarData(produto.data_lancamento)
-    if (lancamento) info.appendChild(criarLinha('Lançamento', lancamento))
 
-    info.append(
-        criarLinha('Estoque', Number(produto.quantidade) > 0 ? `${produto.quantidade} em estoque` : 'Esgotado')
-    )
+    if (lancamento !== '') {
+        info.appendChild(criarLinha('Lançamento', lancamento))
+    }
+
+    if (Number(produto.quantidade) > 0) {
+        info.appendChild(criarLinha('Estoque', produto.quantidade + ' em estoque'))
+    } else {
+        info.appendChild(criarLinha('Estoque', 'Esgotado'))
+    }
 
     const descricao = document.createElement('p')
     descricao.textContent = produto.descricao
@@ -99,16 +117,26 @@ function abrirDetalhes(produto) {
     btnFechar.type = 'button'
     btnFechar.classList.add('cancelar')
     btnFechar.textContent = 'Fechar'
-    btnFechar.addEventListener('click', () => modalDetalhes.close())
+
+    btnFechar.addEventListener('click', function() {
+        modalDetalhes.close()
+    })
 
     const btnComprar = document.createElement('button')
     btnComprar.type = 'button'
     btnComprar.classList.add('comprar')
     btnComprar.textContent = 'Comprar'
 
-    acoes.append(btnFechar, btnComprar)
+    acoes.appendChild(btnFechar)
+    acoes.appendChild(btnComprar)
 
-    modalDetalhes.replaceChildren(titulo, criarImagem(produto), info, acoes)
+    modalDetalhes.innerHTML = ''
+
+    modalDetalhes.appendChild(titulo)
+    modalDetalhes.appendChild(criarImagem(produto))
+    modalDetalhes.appendChild(info)
+    modalDetalhes.appendChild(acoes)
+
     modalDetalhes.showModal()
 }
 
@@ -116,9 +144,6 @@ function criarCard(produto) {
     const card = document.createElement('article')
     card.classList.add('card-jogo')
     card.style.cursor = 'pointer'
-    card.tabIndex = 0
-    card.setAttribute('role', 'button')
-    card.setAttribute('aria-label', `Ver detalhes de ${produto.nome}`)
 
     const info = document.createElement('div')
     info.classList.add('info-disco')
@@ -131,65 +156,96 @@ function criarCard(produto) {
     preco.classList.add('preco')
     preco.textContent = formatarPreco(produto.preco)
 
-    info.append(titulo, preco)
-    card.append(criarImagem(produto), info)
+    info.appendChild(titulo)
+    info.appendChild(preco)
 
-    card.addEventListener('click', () => abrirDetalhes(produto))
+    card.appendChild(criarImagem(produto))
+    card.appendChild(info)
 
-    card.addEventListener('keydown', evento => {
-        if (evento.key === 'Enter' || evento.key === ' ') {
-            evento.preventDefault()
-            abrirDetalhes(produto)
-        }
+    card.addEventListener('click', function() {
+        abrirDetalhes(produto)
     })
 
     return card
 }
 
 function carregarCategorias() {
-    if (!selectCategoria) return
+    if (!selectCategoria) {
+        return
+    }
 
     const condicaoAnterior = selectCategoria.value
-    const opcoesPadrao = ['Virtual', 'Fisico', 'Fisico e Virtual']
-    const condicoes = [...opcoesPadrao]
 
-    produtos.forEach(produto => {
-        if (produto.condicao && !condicoes.includes(produto.condicao)) {
-            condicoes.push(produto.condicao)
+    let condicoes = [
+        'Virtual',
+        'Fisico',
+        'Fisico e Virtual'
+    ]
+
+    produtos.forEach(function(produto) {
+        if (produto.condicao) {
+            let existe = false
+
+            condicoes.forEach(function(condicao) {
+                if (condicao === produto.condicao) {
+                    existe = true
+                }
+            })
+
+            if (existe === false) {
+                condicoes.push(produto.condicao)
+            }
         }
     })
 
-    selectCategoria.innerHTML = '<option value="todos">Todas as opções</option>'
+    selectCategoria.innerHTML = ''
 
-    condicoes.forEach(condicao => {
+    const opcaoTodos = document.createElement('option')
+    opcaoTodos.value = 'todos'
+    opcaoTodos.textContent = 'Todas as opções'
+    selectCategoria.appendChild(opcaoTodos)
+
+    condicoes.forEach(function(condicao) {
         const option = document.createElement('option')
+
         option.value = condicao
         option.textContent = condicao
+
         selectCategoria.appendChild(option)
     })
 
-    if (condicoes.includes(condicaoAnterior)) {
-        selectCategoria.value = condicaoAnterior
-    }
+    selectCategoria.value = condicaoAnterior
 }
 
 function renderizarProdutos() {
-    lista.querySelectorAll('.card-jogo').forEach(card => card.remove())
+    lista.innerHTML = ''
 
     if (produtos.length === 0) {
         mostrarMensagem('Nenhum produto cadastrado')
         return
     }
 
-    const textoBusca = inputPesquisa ? inputPesquisa.value.trim().toLowerCase() : ''
-    const condicaoEscolhida = selectCategoria ? selectCategoria.value : 'todos'
+    let textoBusca = ''
+    let condicaoEscolhida = 'todos'
 
-    const filtrados = produtos.filter(produto => {
-        const bateCondicao = condicaoEscolhida === 'todos' || produto.condicao === condicaoEscolhida
-        const bateTexto =
-            produto.nome.toLowerCase().includes(textoBusca) ||
-            produto.marca.toLowerCase().includes(textoBusca)
-        return bateCondicao && bateTexto
+    if (inputPesquisa) {
+        textoBusca = inputPesquisa.value.toLowerCase().trim()
+    }
+
+    if (selectCategoria) {
+        condicaoEscolhida = selectCategoria.value
+    }
+
+    const filtrados = produtos.filter(function(produto) {
+        const nome = produto.nome.toLowerCase()
+        const marca = produto.marca.toLowerCase()
+
+        const bateTexto = nome.includes(textoBusca) || marca.includes(textoBusca)
+
+        const bateCondicao = condicaoEscolhida === 'todos' ||
+            produto.condicao === condicaoEscolhida
+
+        return bateTexto && bateCondicao
     })
 
     if (filtrados.length === 0) {
@@ -199,34 +255,55 @@ function renderizarProdutos() {
 
     mensagemVazia.style.display = 'none'
 
-    const ordenados = [...filtrados].sort(
-        (a, b) => Number(b.destaque) - Number(a.destaque)
-    )
+    filtrados.sort(function(a, b) {
+        if (Number(a.destaque) > Number(b.destaque)) {
+            return -1
+        }
 
-    ordenados.forEach(produto => lista.appendChild(criarCard(produto)))
+        if (Number(a.destaque) < Number(b.destaque)) {
+            return 1
+        }
+
+        return 0
+    })
+
+    filtrados.forEach(function(produto) {
+        const card = criarCard(produto)
+        lista.appendChild(card)
+    })
 }
 
 async function carregarProdutos() {
     try {
         const resposta = await fetch(API_URL + '/listar')
 
-        if (!resposta.ok) throw new Error(`Erro HTTP ${resposta.status}`)
+        if (!resposta.ok) {
+            mostrarMensagem('Erro ao carregar produtos')
+            return
+        }
 
         produtos = await resposta.json()
+
         carregarCategorias()
         renderizarProdutos()
+
     } catch (erro) {
-        console.error("Erro ao carregar produtos:", erro)
+        console.log('Erro ao carregar produtos:', erro)
+
         mostrarMensagem('Não foi possível carregar o catálogo. Verifique se a API está rodando.')
     }
 }
 
 if (inputPesquisa) {
-    inputPesquisa.addEventListener('input', renderizarProdutos)
+    inputPesquisa.addEventListener('input', function() {
+        renderizarProdutos()
+    })
 }
 
 if (selectCategoria) {
-    selectCategoria.addEventListener('change', renderizarProdutos)
+    selectCategoria.addEventListener('change', function() {
+        renderizarProdutos()
+    })
 }
 
 carregarProdutos()

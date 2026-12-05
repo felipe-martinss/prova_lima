@@ -42,7 +42,7 @@ function mostrarMensagem(texto, tipo) {
     }, 3500);
 }
 
-function criarCelula(valor) {
+function criarLinha(valor) {
     const td = document.createElement('td');
     td.textContent = valor;
 
@@ -79,12 +79,12 @@ function renderizarTabela() {
         const linha = document.createElement('tr');
 
         linha.append(
-            criarCelula(jogo.nome),
-            criarCelula(jogo.categoria),
-            criarCelula(jogo.marca),
-            criarCelula(formatarPreco(jogo.preco)),
-            criarCelula(jogo.quantidade),
-            criarCelula(jogo.condicao)
+            criarLinha(jogo.nome),
+            criarLinha(jogo.categoria),
+            criarLinha(jogo.marca),
+            criarLinha(formatarPreco(jogo.preco)),
+            criarLinha(jogo.quantidade),
+            criarLinha(jogo.condicao)
         );
 
         const acoes = document.createElement('td');
@@ -161,7 +161,16 @@ function editarJogo(jogo) {
     }
 
     document.getElementById('data_lancamento').value = data;
-    document.getElementById('condicao').value = jogo.condicao;
+
+    const condicoes = document.getElementsByName('condicao');
+
+    condicoes.forEach(function(opcao) {
+        opcao.checked = false;
+
+        if (opcao.value === jogo.condicao) {
+            opcao.checked = true;
+        }
+    });
 
     if (jogo.destaque === true || Number(jogo.destaque) === 1) {
         document.getElementById('destaque').checked = true;
@@ -185,6 +194,16 @@ async function salvarJogo(evento) {
 
     const id = document.getElementById('jogoId').value;
 
+    let condicao = '';
+
+    const condicoes = document.getElementsByName('condicao');
+
+    condicoes.forEach(function(opcao) {
+        if (opcao.checked) {
+            condicao = opcao.value;
+        }
+    });
+
     const jogo = {
         nome: document.getElementById('nome').value.trim(),
         categoria: document.getElementById('categoria').value.trim(),
@@ -194,7 +213,7 @@ async function salvarJogo(evento) {
         quantidade: Number(document.getElementById('quantidade').value),
         imagem_url: document.getElementById('imagem_url').value.trim(),
         data_lancamento: document.getElementById('data_lancamento').value,
-        condicao: document.getElementById('condicao').value,
+        condicao: condicao,
         destaque: document.getElementById('destaque').checked
     };
 
