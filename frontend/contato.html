@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - Wabbajack Bazaar</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/contato.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <h1>Wabbajack Bazaar</h1>
+            <p>Venda de jogos e chaves aleatórias!</p>
+        </div>
+
+        <nav class="acoes-header">
+            <a href="index.html">Início</a>
+            <a href="contato.html">Contato</a>
+
+             <button id="btn-admin" type="button" hidden>
+                Painel Administrativo
+            </button>
+            <a href="login.html" id="btnSair">Sair</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="apresentacao">
+            <span class="subtitulo">Fale conosco</span>
+
+            <h2>Precisa de ajuda? Estamos por aqui!</h2>
+
+            <p>
+                Mande sua dúvida, sugestão ou opinião para a nossa equipe.
+            </p>
+        </section>
+
+        <section class="area-contato">
+
+            <aside class="canais">
+                <div class="titulo-secao">
+                    <h2>Nossos canais</h2>
+                    <p>Fale com a gente pelo canal que preferir.</p>
+                </div>
+
+                <ul class="lista-canais">
+                    <li>
+                        <span class="icone-canal">✉️</span>
+                        <div>
+                            <h3>E-mail</h3>
+                            <a href="mailto:contato@wabbajackbazaar.com">contato@wabbajackbazaar.com</a>
+                        </div>
+                    </li>
+
+                    <li>
+                        <span class="icone-canal">📱</span>
+                        <div>
+                            <h3>WhatsApp</h3>
+                            <p>(11) 91234-5678</p>
+                        </div>
+                    </li>
+                </ul>
+            </aside>
+
+            <div class="formulario">
+                <div class="titulo-secao">
+                    <h2>Envie uma mensagem</h2>
+                    <p>Preencha os campos abaixo.</p>
+                </div>
+
+                <form id="formContato">
+                    <div class="campo">
+                        <label for="nome">Nome</label>
+                        <input type="text" id="nome" placeholder="Seu nome" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" placeholder="seu@email.com" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="mensagem">Mensagem</label>
+                        <textarea id="mensagem" placeholder="Deixe sua opinião!" required></textarea>
+                    </div>
+
+                    <div class="acoes-form">
+                        <button type="submit" class="btn-enviar">Enviar</button>
+                        <span id="statusContato" role="status" aria-live="polite"></span>
+                    </div>
+                </form>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer id="contato">
+        <div>
+            <h3>Wabbajack Bazaar</h3>
+            <p>Uma loja feita para quem ama jogos e novas aventuras.</p>
+        </div>
+
+        <div>
+            <h3>Contato</h3>
+            <p>📞 (11) 91234-5678</p>
+            <p>✉️ contato@wabbajackbazaar.com</p>
+        </div>
+
+        <p class="copyright">
+            © 2026 Wabbajack Bazaar - Todos os direitos reservados.
+        </p>
+    </footer>
+
+   <script src="js/script.js"></script>
+</body>
+
+</html>

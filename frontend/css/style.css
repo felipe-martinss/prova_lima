@@ -1,5 +1,4 @@
-/* Tema Wabbajack: preto, roxo, dourado e turquesa (cores da logo) */
-:root{
+:root {
     --fundo: #0b0612;
     --superficie: #160d24;
     --superficie-2: #1f1233;
@@ -13,64 +12,88 @@
     --borda: #3a2760;
 }
 
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body{
-    font-family: arial, sans-serif;
+body {
+    font-family: Arial, sans-serif;
     background: var(--fundo);
     color: var(--texto);
     min-height: 100vh;
 }
 
-header{
+/* Banner de fundo (fixo, atrás de todo o conteúdo) */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: url("../img/banner2.jfif") center / cover no-repeat;
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+/* Escurece o centro para manter o conteúdo legível */
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(ellipse at center, #0b0612cc 30%, #0b061200 100%);
+    pointer-events: none;
+}
+
+/* Cabeçalho */
+
+header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-    background: linear-gradient(135deg, #0b0612 0%, #2a0f4d 100%);
-    color: var(--texto);
-    padding: 60px 8%;
-    border-bottom: 4px solid var(--dourado);
+    background: linear-gradient(135deg, #0b0612, #2a0f4d);
+    padding: 25px 8%;
+    border-bottom: 3px solid var(--dourado);
     box-shadow: 0 4px 24px #7b2fbe66;
 }
-header h1{
-    margin-bottom: 8px;
+
+header h1 {
+    margin-bottom: 5px;
+    font-size: 26px;
     font-weight: 800;
     letter-spacing: 1px;
     color: var(--dourado);
     text-shadow: 2px 2px 0 var(--roxo-escuro);
 }
-header p{
+
+header p {
     color: var(--texto-suave);
+    font-size: 14px;
 }
 
-.container{
-    max-width: 1100px;
-    margin: 40px auto;
-    padding: 0 20px;
-}
-
-.titulo-secao{
+.acoes-header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin-bottom: 25px;
+    gap: 18px;
 }
-.titulo-secao h2{
-    margin-bottom: 8px;
+
+.acoes-header a {
+    color: var(--texto);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color .2s;
+}
+
+.acoes-header a:hover {
     color: var(--dourado);
 }
-.titulo-secao p{
-    color: var(--texto-suave);
-}
 
-button, #btnSair{
+button,
+#btnSair {
     border: none;
     border-radius: 6px;
     padding: 12px 16px;
@@ -78,176 +101,25 @@ button, #btnSair{
     color: white;
     font-weight: bold;
     cursor: pointer;
-    transition: transform .15s, box-shadow .15s, background .15s;
+    transition: transform .15s, box-shadow .15s;
     text-decoration: none;
 }
-button:hover, #btnSair:hover{
+
+button:hover,
+#btnSair:hover {
     background: linear-gradient(135deg, #9440e0, var(--roxo));
     transform: translateY(-2px);
     box-shadow: 0 6px 16px #7b2fbe88;
-}
-
-.listar-jogos{
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 22px;
-}
-#mensagemVazia{
-    color: var(--texto-suave);
-}
-
-.card-jogo{
-    background: var(--superficie);
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1px solid var(--borda);
-    box-shadow: 0 4px 14px #00000099;
-    transition: transform .2s, border-color .2s, box-shadow .2s;
-}
-.card-jogo:hover{
-    transform: translateY(-4px);
-    border-color: var(--dourado);
-    box-shadow: 0 8px 24px #7b2fbe66;
-}
-
-.capa{
-    height: 300px;
-    background: var(--superficie-2);
-    color: var(--texto-suave);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-.capa img{
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-}
-
-.info-jogo{
-    padding: 10px;
-}
-.info-jogo h3{
-    margin-bottom: 8px;
-    color: var(--texto);
-}
-.info-jogo p{
-    margin-top: 8px;
-    color: var(--texto-suave);
-    overflow-wrap: anywhere;
-}
-.preco{
-    display: block;
-    color: var(--dourado);
-    font-size: 20px;
-    font-weight: bold;
-    margin-top: 16px;
-}
-
-dialog{
-    width: min(90%, 420px);
-    margin: auto;
-    padding: 25px;
-    border: 2px solid var(--roxo);
-    border-radius: 12px;
-    background: var(--superficie);
-    color: var(--texto);
-    box-shadow: 0 0 30px #7b2fbe88;
-}
-dialog::backdrop{
-    background-color: #000000cc;
-}
-dialog h2{
-    margin-bottom: 20px;
-    color: var(--dourado);
-}
-
-form label{
-    display: block;
-    margin: 14px 0 16px;
-    color: var(--texto-suave);
-}
-form input{
-    width: 100%;
-    padding: 11px;
-    margin-top: 6px;
-    background: var(--fundo);
-    color: var(--texto);
-    border: 1px solid var(--borda);
-    border-radius: 6px;
-    font-size: 15px;
-}
-form input:focus{
-    outline: none;
-    border-color: var(--turquesa);
-    box-shadow: 0 0 0 3px #2fc4b244;
-}
-
-.acoes{
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-top: 24px;
-}
-button.cancelar{
-    background: var(--superficie-2);
-    color: var(--texto);
-    border: 1px solid var(--borda);
-}
-button.cancelar:hover{
-    background: var(--borda);
-    box-shadow: none;
-}
-
-.acoes-card{
-    display: flex;
-    gap: 8px;
-    margin-top: 14px;
-}
-.acoes-card button{
-    flex: 1;
-    padding: 8px 10px;
-    font-size: 13px;
-}
-button.btn-editar{
-    background: linear-gradient(135deg, var(--turquesa), #1c8f82);
-    color: #06201d;
-}
-button.btn-editar:hover{
-    background: linear-gradient(135deg, #4de0cd, var(--turquesa));
-    box-shadow: 0 6px 16px #2fc4b277;
-}
-button.btn-excluir{
-    background: linear-gradient(135deg, #d63a5c, #9c1f3d);
-}
-button.btn-excluir:hover{
-    background: linear-gradient(135deg, #f0506f, #d63a5c);
-    box-shadow: 0 6px 16px #d63a5c77;
-}
-
-
-.acoes-header {
-    display: flex;
-    align-items: center;
-    gap: 14px;
 }
 
 #btn-admin {
     background: linear-gradient(135deg, var(--dourado), var(--dourado-escuro));
     color: #1b1025;
     border: 1px solid var(--dourado);
-    border-radius: 6px;
-    padding: 12px 18px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: transform .15s, box-shadow .15s;
 }
 
 #btn-admin:hover {
     background: linear-gradient(135deg, #ffdc70, var(--dourado));
-    transform: translateY(-2px);
     box-shadow: 0 6px 16px #f0c24b55;
 }
 
@@ -255,24 +127,87 @@ button.btn-excluir:hover{
     display: none;
 }
 
-@media (max-width: 600px) {
-    header {
-        padding: 30px 5%;
-        flex-direction: column;
-        align-items: flex-start;
-    }
+/* Conteúdo principal */
 
-    .acoes-header {
-        width: 100%;
-        flex-wrap: wrap;
-    }
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
 }
 
-.navbar{
+/* Apresentação */
+
+.apresentacao {
+    background: linear-gradient(135deg, #1b102bd9, #32194bd9);
+    backdrop-filter: blur(6px);
+    padding: 25px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    margin-bottom: 35px;
+    box-shadow: 0 4px 20px #00000066;
+}
+
+.subtitulo {
+    display: inline-block;
+    color: var(--turquesa);
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.apresentacao h2 {
+    color: var(--dourado);
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.apresentacao p {
+    color: var(--texto-suave);
+    margin-bottom: 18px;
+}
+
+.btn-explorar {
+    display: inline-block;
+    padding: 11px 16px;
+    background: linear-gradient(135deg, var(--dourado), var(--dourado-escuro));
+    color: #1b1025;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: transform .15s, box-shadow .15s;
+}
+
+.btn-explorar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px #f0c24b55;
+}
+
+/* Catálogo */
+
+.catalogo {
+    margin-bottom: 40px;
+}
+
+.titulo-secao {
+    margin-bottom: 20px;
+}
+
+.titulo-secao h2 {
+    color: var(--dourado);
+    margin-bottom: 8px;
+}
+
+.titulo-secao p {
+    color: var(--texto-suave);
+}
+
+/* Pesquisa e filtro */
+
+.navbar {
     margin-bottom: 24px;
 }
 
-.navbar nav{
+.navbar nav {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
@@ -283,7 +218,7 @@ button.btn-excluir:hover{
 }
 
 #buscaCatalogo,
-#filtroCategoria{
+#filtroCategoria {
     padding: 10px 14px;
     background: var(--fundo);
     color: var(--texto);
@@ -293,23 +228,220 @@ button.btn-excluir:hover{
     font-family: inherit;
 }
 
-#buscaCatalogo{
+#buscaCatalogo {
     flex: 1;
     min-width: 220px;
 }
 
-#filtroCategoria{
+#filtroCategoria {
     min-width: 200px;
     cursor: pointer;
 }
 
-#buscaCatalogo::placeholder{
+#buscaCatalogo::placeholder {
     color: var(--texto-suave);
 }
 
 #buscaCatalogo:focus,
-#filtroCategoria:focus{
+#filtroCategoria:focus {
     outline: none;
     border-color: var(--turquesa);
     box-shadow: 0 0 0 3px #2fc4b244;
+}
+
+/* Cards dos jogos */
+
+.listar-jogos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+#mensagemVazia {
+    color: var(--texto-suave);
+}
+
+.card-jogo {
+    background: var(--superficie);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--borda);
+    box-shadow: 0 4px 14px #00000099;
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+
+.card-jogo:hover {
+    transform: translateY(-4px);
+    border-color: var(--dourado);
+    box-shadow: 0 8px 24px #7b2fbe66;
+}
+
+.capa {
+    height: 300px;
+    background: var(--superficie-2);
+    color: var(--texto-suave);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.capa img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.info-jogo {
+    padding: 10px;
+}
+
+.info-jogo h3 {
+    margin-bottom: 8px;
+    color: var(--texto);
+}
+
+.info-jogo p {
+    margin-top: 8px;
+    color: var(--texto-suave);
+    overflow-wrap: anywhere;
+}
+
+.preco {
+    display: block;
+    color: var(--dourado);
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 16px;
+}
+
+/* Modal de detalhes */
+
+dialog {
+    width: min(90%, 420px);
+    margin: auto;
+    padding: 25px;
+    border: 2px solid var(--roxo);
+    border-radius: 12px;
+    background: var(--superficie);
+    color: var(--texto);
+    box-shadow: 0 0 30px #7b2fbe88;
+}
+
+dialog::backdrop {
+    background-color: #000000cc;
+}
+
+dialog h2 {
+    margin-bottom: 20px;
+    color: var(--dourado);
+}
+
+.acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+button.cancelar {
+    background: var(--superficie-2);
+    color: var(--texto);
+    border: 1px solid var(--borda);
+}
+
+button.cancelar:hover {
+    background: var(--borda);
+    box-shadow: none;
+}
+
+/* Rodapé */
+
+footer {
+    background: linear-gradient(135deg, #160d24, #2a0f4d);
+    border-top: 3px solid var(--dourado);
+    padding: 30px 8%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+    box-shadow: 0 -4px 20px #7b2fbe33;
+}
+
+footer h3 {
+    color: var(--dourado);
+    margin-bottom: 8px;
+}
+
+footer p {
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.copyright {
+    width: 100%;
+    text-align: center;
+    border-top: 1px solid var(--borda);
+    padding-top: 18px;
+    margin-top: 10px;
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+    body::before {
+        background-position: center top;
+    }
+
+    header {
+        padding: 22px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .acoes-header {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .container {
+        margin: 25px auto;
+    }
+
+    .apresentacao {
+        padding: 18px;
+    }
+
+    .apresentacao h2 {
+        font-size: 22px;
+    }
+
+    .navbar nav {
+        flex-direction: column;
+    }
+
+    #buscaCatalogo,
+    #filtroCategoria {
+        width: 100%;
+    }
+
+    .listar-jogos {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 14px;
+    }
+
+    .capa {
+        height: 220px;
+    }
+
+    footer {
+        flex-direction: column;
+        padding: 25px 5%;
+    }
 }
