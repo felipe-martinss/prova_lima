@@ -5,6 +5,9 @@ const tabela = document.getElementById('tabelaJogos');
 const mensagemVazia = document.getElementById('mensagemVazia');
 const mensagem = document.getElementById('mensagem');
 
+const pesquisa = document.getElementById('buscaCatalogo');
+const selecionarCategoria = document.getElementById('filtroCategoria');
+
 const modalJogo = document.getElementById('modalJogo');
 const formulario = document.getElementById('formJogo');
 const btnCadastrar = document.getElementById('btnCadastrar');
@@ -60,22 +63,113 @@ function criarBotao(texto, classe, acao) {
     return botao;
 }
 
+function carregarCategorias() {
+    if (!selecionarCategoria) {
+        return;
+    }
+
+    const categoriaAnterior = selecionarCategoria.value;
+
+    let categorias = [];
+
+    jogos.forEach(function(jogo) {
+        let existe = false;
+
+        categorias.forEach(function(categoria) {
+            if (categoria === jogo.categoria) {
+                existe = true;
+            }
+        });
+
+        if (!existe && jogo.categoria) {
+            categorias.push(jogo.categoria);
+        }
+    });
+
+    selecionarCategoria.innerHTML = '';
+
+    const opcaoTodos = document.createElement('option');
+    opcaoTodos.value = 'todos';
+    opcaoTodos.textContent = 'Todas as categorias';
+
+    selecionarCategoria.appendChild(opcaoTodos);
+
+    categorias.forEach(function(categoria) {
+        const opcao = document.createElement('option');
+
+        opcao.value = categoria;
+        opcao.textContent = categoria;
+
+        selecionarCategoria.appendChild(opcao);
+    });
+
+    let categoriaExiste = false;
+
+    categorias.forEach(function(categoria) {
+        if (categoria === categoriaAnterior) {
+            categoriaExiste = true;
+        }
+    });
+
+    if (categoriaExiste) {
+        selecionarCategoria.value = categoriaAnterior;
+    } else {
+        selecionarCategoria.value = 'todos';
+    }
+}
+
 function renderizarTabela() {
     tabela.replaceChildren();
 
+    if (mensagemVazia) {
+        mensagemVazia.style.display = 'none';
+    }
+
     if (jogos.length === 0) {
         if (mensagemVazia) {
+            mensagemVazia.textContent = 'Nenhum jogo cadastrado';
             mensagemVazia.style.display = 'block';
         }
 
         return;
     }
 
-    if (mensagemVazia) {
-        mensagemVazia.style.display = 'none';
+    let jogosFiltrados = [];
+
+    let textoBusca = '';
+    let categoriaEscolhida = 'todos';
+
+    if (pesquisa) {
+        textoBusca = pesquisa.value.toLowerCase().trim();
     }
 
-    jogos.forEach(jogo => {
+    if (selecionarCategoria) {
+        categoriaEscolhida = selecionarCategoria.value;
+    }
+
+    jogos.forEach(function(jogo) {
+        const nome = jogo.nome.toLowerCase();
+
+        const bateNome = nome.includes(textoBusca);
+
+        const bateCategoria = categoriaEscolhida === 'todos' ||
+            jogo.categoria === categoriaEscolhida;
+
+        if (bateNome && bateCategoria) {
+            jogosFiltrados.push(jogo);
+        }
+    });
+
+    if (jogosFiltrados.length === 0) {
+        if (mensagemVazia) {
+            mensagemVazia.textContent = 'Nenhum jogo encontrado';
+            mensagemVazia.style.display = 'block';
+        }
+
+        return;
+    }
+
+    jogosFiltrados.forEach(jogo => {
         const linha = document.createElement('tr');
 
         linha.append(
@@ -123,6 +217,7 @@ async function carregarJogos() {
             jogos = [];
         }
 
+        carregarCategorias();
         renderizarTabela();
 
     } catch (erro) {
@@ -133,6 +228,8 @@ async function carregarJogos() {
 
 function abrirCadastro() {
     formulario.reset();
+
+    document.getElementById('jogoId').value = '';
 
     tituloModal.textContent = 'Cadastrar Jogo';
 
@@ -259,6 +356,12 @@ async function salvarJogo(evento) {
 }
 
 async function excluirJogo(id) {
+    const confirmar = confirm('Tem certeza que deseja excluir este jogo?');
+
+    if (!confirmar) {
+        return;
+    }
+
     try {
         const resposta = await fetch(`${API_URL}/deletar/${id}`, {
             method: 'DELETE'
@@ -291,6 +394,18 @@ if (btnCancelar) {
 
 if (formulario) {
     formulario.addEventListener('submit', salvarJogo);
+}
+
+if (pesquisa) {
+    pesquisa.addEventListener('input', function() {
+        renderizarTabela();
+    });
+}
+
+if (selecionarCategoria) {
+    selecionarCategoria.addEventListener('change', function() {
+        renderizarTabela();
+    });
 }
 
 carregarJogos();

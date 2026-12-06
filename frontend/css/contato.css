@@ -137,9 +137,3 @@
     font-size: 14px;
     font-weight: bold;
 }
-
-@media (max-width: 700px) {
-    .area-contato {
-        grid-template-columns: 1fr;
-    }
-}

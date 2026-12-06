@@ -145,6 +145,14 @@ function criarCard(produto) {
     card.classList.add('card-jogo')
     card.style.cursor = 'pointer'
 
+    if (produto.destaque === true || Number(produto.destaque) === 1) {
+        const faixa = document.createElement('div')
+        faixa.classList.add('faixa-destaque')
+        faixa.textContent = 'Jogo em destaque'
+
+        card.appendChild(faixa)
+    }
+
     const info = document.createElement('div')
     info.classList.add('info-disco')
     info.classList.add('info-jogo')
@@ -174,26 +182,21 @@ function carregarCategorias() {
         return
     }
 
-    const condicaoAnterior = selectCategoria.value
-
-    let condicoes = [
-        'Virtual',
-        'Fisico',
-        'Fisico e Virtual'
-    ]
+    const categoriaAnterior = selectCategoria.value
+    let categorias = []
 
     produtos.forEach(function(produto) {
-        if (produto.condicao) {
+        if (produto.categoria) {
             let existe = false
 
-            condicoes.forEach(function(condicao) {
-                if (condicao === produto.condicao) {
+            categorias.forEach(function(categoria) {
+                if (categoria === produto.categoria) {
                     existe = true
                 }
             })
 
-            if (existe === false) {
-                condicoes.push(produto.condicao)
+            if (!existe) {
+                categorias.push(produto.categoria)
             }
         }
     })
@@ -202,19 +205,31 @@ function carregarCategorias() {
 
     const opcaoTodos = document.createElement('option')
     opcaoTodos.value = 'todos'
-    opcaoTodos.textContent = 'Todas as opções'
+    opcaoTodos.textContent = 'Todas as categorias'
     selectCategoria.appendChild(opcaoTodos)
 
-    condicoes.forEach(function(condicao) {
+    categorias.forEach(function(categoria) {
         const option = document.createElement('option')
 
-        option.value = condicao
-        option.textContent = condicao
+        option.value = categoria
+        option.textContent = categoria
 
         selectCategoria.appendChild(option)
     })
 
-    selectCategoria.value = condicaoAnterior
+    let categoriaExiste = false
+
+    categorias.forEach(function(categoria) {
+        if (categoria === categoriaAnterior) {
+            categoriaExiste = true
+        }
+    })
+
+    if (categoriaExiste) {
+        selectCategoria.value = categoriaAnterior
+    } else {
+        selectCategoria.value = 'todos'
+    }
 }
 
 function renderizarProdutos() {
@@ -226,26 +241,25 @@ function renderizarProdutos() {
     }
 
     let textoBusca = ''
-    let condicaoEscolhida = 'todos'
+    let categoriaEscolhida = 'todos'
 
     if (inputPesquisa) {
         textoBusca = inputPesquisa.value.toLowerCase().trim()
     }
 
     if (selectCategoria) {
-        condicaoEscolhida = selectCategoria.value
+        categoriaEscolhida = selectCategoria.value
     }
 
     const filtrados = produtos.filter(function(produto) {
         const nome = produto.nome.toLowerCase()
-        const marca = produto.marca.toLowerCase()
 
-        const bateTexto = nome.includes(textoBusca) || marca.includes(textoBusca)
+        const bateNome = nome.includes(textoBusca)
 
-        const bateCondicao = condicaoEscolhida === 'todos' ||
-            produto.condicao === condicaoEscolhida
+        const bateCategoria = categoriaEscolhida === 'todos' ||
+            produto.categoria === categoriaEscolhida
 
-        return bateTexto && bateCondicao
+        return bateNome && bateCategoria
     })
 
     if (filtrados.length === 0) {
@@ -256,15 +270,10 @@ function renderizarProdutos() {
     mensagemVazia.style.display = 'none'
 
     filtrados.sort(function(a, b) {
-        if (Number(a.destaque) > Number(b.destaque)) {
-            return -1
-        }
+        const destaqueA = a.destaque === true || Number(a.destaque) === 1
+        const destaqueB = b.destaque === true || Number(b.destaque) === 1
 
-        if (Number(a.destaque) < Number(b.destaque)) {
-            return 1
-        }
-
-        return 0
+        return Number(destaqueB) - Number(destaqueA)
     })
 
     filtrados.forEach(function(produto) {
@@ -283,6 +292,10 @@ async function carregarProdutos() {
         }
 
         produtos = await resposta.json()
+
+        if (!Array.isArray(produtos)) {
+            produtos = []
+        }
 
         carregarCategorias()
         renderizarProdutos()

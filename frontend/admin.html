@@ -45,6 +45,21 @@
 
             <div id="mensagem" class="mensagem"></div>
 
+            <div class="navbar">
+                <nav aria-label="Buscar e filtrar jogos">
+                    <input
+                        type="search"
+                        id="buscaCatalogo"
+                        placeholder="Pesquisar jogo..."
+                        aria-label="Pesquisar jogo"
+                    >
+
+                    <select id="filtroCategoria" aria-label="Filtrar por categoria">
+                        <option value="todos">Todas as categorias</option>
+                    </select>
+                </nav>
+            </div>
+
             <div class="tabela-wrapper">
                 <table>
                     <thead>
@@ -160,8 +175,6 @@
             </div>
         </form>
     </dialog>
-
-
 
     <script src="js/admin.js"></script>
 </body>

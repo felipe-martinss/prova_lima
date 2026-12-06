@@ -398,59 +398,15 @@ footer p {
     margin-top: 10px;
 }
 
-@media (max-width: 600px) {
-    body::before {
-        background-position: center top;
-    }
-
-    header {
-        padding: 22px 5%;
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    header h1 {
-        font-size: 23px;
-    }
-
-    .acoes-header {
-        width: 100%;
-        flex-wrap: wrap;
-        gap: 12px;
-    }
-
-    .container {
-        margin: 25px auto;
-    }
-
-    .apresentacao {
-        padding: 18px;
-    }
-
-    .apresentacao h2 {
-        font-size: 22px;
-    }
-
-    .navbar nav {
-        flex-direction: column;
-    }
-
-    #buscaCatalogo,
-    #filtroCategoria {
-        width: 100%;
-    }
-
-    .listar-jogos {
-        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-        gap: 14px;
-    }
-
-    .capa {
-        height: 220px;
-    }
-
-    footer {
-        flex-direction: column;
-        padding: 25px 5%;
-    }
+.faixa-destaque {
+    width: 100%;
+    padding: 8px 10px;
+    box-sizing: border-box;
+    background-color: #b18a42;
+    color: #160d24;
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: 8px 8px 0 0;
 }
