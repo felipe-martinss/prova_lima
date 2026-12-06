@@ -1,16 +1,3 @@
-:root {
-    --fundo: #0b0612;
-    --superficie: #160d24;
-    --superficie-2: #1f1233;
-    --roxo: #7b2fbe;
-    --roxo-escuro: #5d009b;
-    --dourado: #f0c24b;
-    --dourado-escuro: #c99a1e;
-    --turquesa: #2fc4b2;
-    --texto: #f2ecfa;
-    --texto-suave: #a99bc2;
-    --borda: #3a2760;
-}
 
 * {
     margin: 0;
@@ -20,35 +7,32 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: var(--fundo);
-    color: var(--texto);
+    background-color: #0b0612;
+    color: #f2ecfa;
     min-height: 100vh;
 }
-
-/* Banner de fundo (fixo, atrás de todo o conteúdo) */
 
 body::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -2;
-    background: url("../img/banner2.jfif") center / cover no-repeat;
+    background-image: url("../img/banner2.jfif");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
     opacity: 0.35;
     pointer-events: none;
 }
-
-/* Escurece o centro para manter o conteúdo legível */
 
 body::after {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
-    background: radial-gradient(ellipse at center, #0b0612cc 30%, #0b061200 100%);
+    background: radial-gradient(ellipse at center, #0b0612cc 30%, transparent 100%);
     pointer-events: none;
 }
-
-/* Cabeçalho */
 
 header {
     display: flex;
@@ -57,7 +41,7 @@ header {
     gap: 20px;
     background: linear-gradient(135deg, #0b0612, #2a0f4d);
     padding: 25px 8%;
-    border-bottom: 3px solid var(--dourado);
+    border-bottom: 3px solid #f0c24b;
     box-shadow: 0 4px 24px #7b2fbe66;
 }
 
@@ -66,13 +50,25 @@ header h1 {
     font-size: 26px;
     font-weight: 800;
     letter-spacing: 1px;
-    color: var(--dourado);
-    text-shadow: 2px 2px 0 var(--roxo-escuro);
+    color: #f0c24b;
+    text-shadow: 2px 2px 0 #5d009b;
 }
 
 header p {
-    color: var(--texto-suave);
+    color: #a99bc2;
     font-size: 14px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
 }
 
 .acoes-header {
@@ -82,14 +78,25 @@ header p {
 }
 
 .acoes-header a {
-    color: var(--texto);
-    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    color: #f2ecfa;
     font-size: 14px;
-    transition: color .2s;
+    text-decoration: none;
+    border: 1px solid #3a2760;
+    border-radius: 6px;
+    background: #160d24;
+    transition: 0.2s;
 }
 
 .acoes-header a:hover {
-    color: var(--dourado);
+    color: #f0c24b;
+    border-color: #f0c24b;
+    background: #1f1233;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px #f0c24b33;
 }
 
 button,
@@ -97,37 +104,54 @@ button,
     border: none;
     border-radius: 6px;
     padding: 12px 16px;
-    background: linear-gradient(135deg, var(--roxo), var(--roxo-escuro));
+    background: linear-gradient(135deg, #7b2fbe, #5d009b);
     color: white;
+    font-family: inherit;
     font-weight: bold;
     cursor: pointer;
-    transition: transform .15s, box-shadow .15s;
     text-decoration: none;
+    transition: transform .15s, box-shadow .15s, background .15s;
 }
 
 button:hover,
 #btnSair:hover {
-    background: linear-gradient(135deg, #9440e0, var(--roxo));
+    background: linear-gradient(135deg, #9440e0, #7b2fbe);
     transform: translateY(-2px);
     box-shadow: 0 6px 16px #7b2fbe88;
 }
 
 #btn-admin {
-    background: linear-gradient(135deg, var(--dourado), var(--dourado-escuro));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 16px;
+    border: 1px solid #f0c24b;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #f0c24b, #c99a1e);
     color: #1b1025;
-    border: 1px solid var(--dourado);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s, background .15s;
 }
 
 #btn-admin:hover {
-    background: linear-gradient(135deg, #ffdc70, var(--dourado));
+    background: linear-gradient(135deg, #ffdc70, #f0c24b);
+    transform: translateY(-2px);
     box-shadow: 0 6px 16px #f0c24b55;
+    color: #1b1025;
+}
+
+#btn-admin.ativo {
+    border: 1px solid #f0c24b;
+    box-shadow: 0 0 12px #f0c24b44;
 }
 
 #btn-admin[hidden] {
     display: none;
 }
-
-/* Conteúdo principal */
 
 .container {
     max-width: 1100px;
@@ -135,54 +159,50 @@ button:hover,
     padding: 0 20px;
 }
 
-/* Apresentação */
-
 .apresentacao {
     background: linear-gradient(135deg, #1b102bd9, #32194bd9);
-    backdrop-filter: blur(6px);
     padding: 25px;
-    border: 1px solid var(--borda);
+    border: 1px solid #3a2760;
     border-radius: 12px;
     margin-bottom: 35px;
     box-shadow: 0 4px 20px #00000066;
+    backdrop-filter: blur(6px);
 }
 
 .subtitulo {
     display: inline-block;
-    color: var(--turquesa);
+    color: #2fc4b2;
     font-size: 13px;
     font-weight: bold;
     margin-bottom: 12px;
 }
 
 .apresentacao h2 {
-    color: var(--dourado);
+    color: #f0c24b;
     font-size: 27px;
     margin-bottom: 10px;
 }
 
 .apresentacao p {
-    color: var(--texto-suave);
+    color: #a99bc2;
     margin-bottom: 18px;
 }
 
 .btn-explorar {
     display: inline-block;
     padding: 11px 16px;
-    background: linear-gradient(135deg, var(--dourado), var(--dourado-escuro));
+    background: linear-gradient(135deg, #f0c24b, #c99a1e);
     color: #1b1025;
     font-weight: bold;
     text-decoration: none;
     border-radius: 6px;
-    transition: transform .15s, box-shadow .15s;
+    transition: 0.2s;
 }
 
 .btn-explorar:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 16px #f0c24b55;
 }
-
-/* Catálogo */
 
 .catalogo {
     margin-bottom: 40px;
@@ -193,15 +213,13 @@ button:hover,
 }
 
 .titulo-secao h2 {
-    color: var(--dourado);
+    color: #f0c24b;
     margin-bottom: 8px;
 }
 
 .titulo-secao p {
-    color: var(--texto-suave);
+    color: #a99bc2;
 }
-
-/* Pesquisa e filtro */
 
 .navbar {
     margin-bottom: 24px;
@@ -212,17 +230,17 @@ button:hover,
     flex-wrap: wrap;
     gap: 12px;
     padding: 12px;
-    background: var(--superficie);
-    border: 1px solid var(--borda);
+    background-color: #160d24;
+    border: 1px solid #3a2760;
     border-radius: 10px;
 }
 
 #buscaCatalogo,
 #filtroCategoria {
     padding: 10px 14px;
-    background: var(--fundo);
-    color: var(--texto);
-    border: 1px solid var(--borda);
+    background-color: #0b0612;
+    color: #f2ecfa;
+    border: 1px solid #3a2760;
     border-radius: 6px;
     font-size: 15px;
     font-family: inherit;
@@ -239,17 +257,15 @@ button:hover,
 }
 
 #buscaCatalogo::placeholder {
-    color: var(--texto-suave);
+    color: #a99bc2;
 }
 
 #buscaCatalogo:focus,
 #filtroCategoria:focus {
     outline: none;
-    border-color: var(--turquesa);
+    border-color: #2fc4b2;
     box-shadow: 0 0 0 3px #2fc4b244;
 }
-
-/* Cards dos jogos */
 
 .listar-jogos {
     display: grid;
@@ -258,28 +274,28 @@ button:hover,
 }
 
 #mensagemVazia {
-    color: var(--texto-suave);
+    color: #a99bc2;
 }
 
 .card-jogo {
-    background: var(--superficie);
+    background-color: #160d24;
     border-radius: 10px;
     overflow: hidden;
-    border: 1px solid var(--borda);
+    border: 1px solid #3a2760;
     box-shadow: 0 4px 14px #00000099;
-    transition: transform .2s, border-color .2s, box-shadow .2s;
+    transition: 0.2s;
 }
 
 .card-jogo:hover {
     transform: translateY(-4px);
-    border-color: var(--dourado);
+    border-color: #f0c24b;
     box-shadow: 0 8px 24px #7b2fbe66;
 }
 
 .capa {
     height: 300px;
-    background: var(--superficie-2);
-    color: var(--texto-suave);
+    background-color: #1f1233;
+    color: #a99bc2;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -290,7 +306,6 @@ button:hover,
     height: 100%;
     object-fit: cover;
     object-position: center;
-    display: block;
 }
 
 .info-jogo {
@@ -299,33 +314,31 @@ button:hover,
 
 .info-jogo h3 {
     margin-bottom: 8px;
-    color: var(--texto);
+    color: #f2ecfa;
 }
 
 .info-jogo p {
     margin-top: 8px;
-    color: var(--texto-suave);
+    color: #a99bc2;
     overflow-wrap: anywhere;
 }
 
 .preco {
     display: block;
-    color: var(--dourado);
+    color: #f0c24b;
     font-size: 20px;
     font-weight: bold;
     margin-top: 16px;
 }
 
-/* Modal de detalhes */
-
 dialog {
     width: min(90%, 420px);
     margin: auto;
     padding: 25px;
-    border: 2px solid var(--roxo);
+    border: 2px solid #7b2fbe;
     border-radius: 12px;
-    background: var(--superficie);
-    color: var(--texto);
+    background-color: #160d24;
+    color: #f2ecfa;
     box-shadow: 0 0 30px #7b2fbe88;
 }
 
@@ -335,7 +348,7 @@ dialog::backdrop {
 
 dialog h2 {
     margin-bottom: 20px;
-    color: var(--dourado);
+    color: #f0c24b;
 }
 
 .acoes {
@@ -346,22 +359,20 @@ dialog h2 {
 }
 
 button.cancelar {
-    background: var(--superficie-2);
-    color: var(--texto);
-    border: 1px solid var(--borda);
+    background-color: #1f1233;
+    color: #f2ecfa;
+    border: 1px solid #3a2760;
 }
 
 button.cancelar:hover {
-    background: var(--borda);
+    background-color: #3a2760;
     box-shadow: none;
 }
 
-/* Rodapé */
-
 footer {
     background: linear-gradient(135deg, #160d24, #2a0f4d);
-    border-top: 3px solid var(--dourado);
-    padding: 30px 8%;
+    border-top: 3px solid #f0c24b;
+    padding: 10px 8%;
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
@@ -370,24 +381,22 @@ footer {
 }
 
 footer h3 {
-    color: var(--dourado);
+    color: #f0c24b;
     margin-bottom: 8px;
 }
 
 footer p {
-    color: var(--texto-suave);
+    color: #a99bc2;
     font-size: 14px;
 }
 
 .copyright {
     width: 100%;
     text-align: center;
-    border-top: 1px solid var(--borda);
+    border-top: 1px solid #3a2760;
     padding-top: 18px;
     margin-top: 10px;
 }
-
-/* Responsividade */
 
 @media (max-width: 600px) {
     body::before {

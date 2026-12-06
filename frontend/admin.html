@@ -6,26 +6,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Painel Administrativo | Wabbajack</title>
+    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/admin.css">
 </head>
 
 <body>
-    
-<header>
-    <div class="logo">
-        <h1>Wabbajack Bazaar</h1>
-        <p>Venda de jogos e chaves aleatórias!</p>
-    </div>
 
-    <nav class="acoes-header">
-        <a href="index.html">Início</a>
-        <a href="contato.html">Contato</a>
+    <header>
+        <div class="logo">
+            <img src="./img/logo_nav.png" alt="Logo Wabbajack Bazaar">
 
-        <a href="admin.html" class="ativo">Painel Administrativo</a>
+            <div>
+                <h1>Wabbajack Bazaar</h1>
+                <p>Venda de jogos e chaves aleatórias!</p>
+            </div>
+        </div>
 
-        <a href="login.html" id="btnSair">Sair</a>
-    </nav>
-</header>
+        <nav class="acoes-header">
+            <a href="index.html">Início</a>
+            <a href="contato.html">Contato</a>
+            <a href="admin.html" id="btn-admin" class="ativo">Painel Administrativo</a>
+            <a href="login.html" id="btnSair">Sair</a>
+        </nav>
+    </header>
 
     <main class="container">
         <section>
@@ -41,6 +44,7 @@
             </div>
 
             <div id="mensagem" class="mensagem"></div>
+
             <div class="tabela-wrapper">
                 <table>
                     <thead>
@@ -55,8 +59,7 @@
                         </tr>
                     </thead>
 
-                    <tbody id="tabelaJogos">
-                    </tbody>
+                    <tbody id="tabelaJogos"></tbody>
                 </table>
 
                 <p id="mensagemVazia">
@@ -117,25 +120,24 @@
                     <input type="date" id="data_lancamento" required>
                 </label>
 
+                <fieldset>
+                    <legend>Condição</legend>
 
-             <fieldset>
-             <legend>Condição</legend>
+                    <label class="opcao">
+                        <input type="radio" name="condicao" value="Fisico" required>
+                        Físico
+                    </label>
 
-              <label class="opcao">
-                  <input type="radio" name="condicao" value="Fisico" required>
-                    Físico
-             </label>
+                    <label class="opcao">
+                        <input type="radio" name="condicao" value="Virtual">
+                        Virtual
+                    </label>
 
-            <label class="opcao">
-                 <input type="radio" name="condicao" value="Virtual">
-                     Virtual
-            </label>
-
-    <label class="opcao">
-        <input type="radio" name="condicao" value="Fisico e Virtual">
-        Físico e Virtual
-    </label>
-</fieldset>
+                    <label class="opcao">
+                        <input type="radio" name="condicao" value="Fisico e Virtual">
+                        Físico e Virtual
+                    </label>
+                </fieldset>
             </div>
 
             <fieldset>
@@ -159,9 +161,7 @@
         </form>
     </dialog>
 
-    <footer class="rodape">
-        <p>Wabbajack Bazaar - Painel Administrativo</p>
-    </footer>
+
 
     <script src="js/admin.js"></script>
 </body>
