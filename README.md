@@ -2,7 +2,7 @@
 
 Projeto final da unidade curricular de Linguagem de Marcação (LIMA), curso Técnico em Desenvolvimento de Sistemas.
 
-É um site de uma loja de jogos e chaves aleatórias chamada Wabbajack Bazaar. O catálogo vem de uma API em Node.js e os dados ficam salvos em um banco MySQL. Tem também um painel administrativo para cadastrar, listar, editar, excluir e pesquisar produtos.
+É um site de uma loja de jogos chamada Wabbajack Bazaar. O catálogo vem de uma API em Node.js e os dados ficam salvos em um banco MySQL. Tem também um painel administrativo para cadastrar, listar, editar, excluir e pesquisar produtos.
 
 Feito por: Guilherme Barichello e Felipe Martins
 
