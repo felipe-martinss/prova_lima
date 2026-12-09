@@ -73,3 +73,6 @@ Se o seu MySQL tiver senha, altere no arquivo `backend/db.js`.
 - Cores: fundo escuro `#0b0612`, roxo `#7b2fbe`, dourado `#f0c24b` e turquesa `#2fc4b2`
 - Fonte: Arial
 - Público: jogadores de games físicos e digitais
+
+## Wireframe
+![wireframe](wabbajack.drawio.png)
